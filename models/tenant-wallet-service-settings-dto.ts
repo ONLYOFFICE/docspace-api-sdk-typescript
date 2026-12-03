@@ -34,6 +34,7 @@ export interface TenantWalletServiceSettingsDto {
 }
 
 export const TenantWalletServiceSettingsDtoEnabledServicesEnum = {
+    AdminYear: -19,
     AISearch: -18,
     DocsCloudDevPack: -16,
     DocsCloud: -15,

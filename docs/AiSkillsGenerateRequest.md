@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **destId** | [**AiSkillsGenerateRequestDestId**](AiSkillsGenerateRequestDestId.md) |  | [default to undefined]
-**title** | **string** | The skill\'s title, at most 64 characters; its kebab-case form is the skill\'s name. | [default to undefined]
+**title** | **string** | The skill\'s title, at most 64 characters; its kebab-case form is the skill\'s name. Optional: the model titles the skill when it is absent or empty. | [optional] [default to undefined]
 **description** | **string** | What the skill should do, at most 2000 characters; a specification for the model. | [default to undefined]
 
 ## Example

@@ -78,6 +78,10 @@ export interface AiProfilesGetById200Response {
      */
     'useResponsesApi'?: boolean;
     /**
+     * Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict.
+     */
+    'strictTools'?: boolean;
+    /**
      * Whether this profile uses a cloud-hosted provider (e.g. ONLYOFFICE DocSpace).
      */
     'isCloudProvider'?: boolean;
@@ -89,6 +93,10 @@ export interface AiProfilesGetById200Response {
      * Creation timestamp (ms since epoch). Used to sort the AI models list newest-first.
      */
     'createdAt'?: number;
+    /**
+     * BYOK provider id when the profile runs on the portal\'s own provider key.
+     */
+    'byokProvider'?: string;
 }
 
 

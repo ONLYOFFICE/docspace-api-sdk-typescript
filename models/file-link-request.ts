@@ -24,6 +24,9 @@ import type { ApiDateTime } from './api-date-time';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { FileShare } from './file-share';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { LinkSecretWrapRequest } from './link-secret-wrap-request';
 
 /**
  * The settings of an external link to a file.
@@ -61,6 +64,26 @@ export interface FileLinkRequest {
      * The secret a visitor has to type before the file opens; left out, the link opens without one.
      */
     'password'?: string | null;
+    /**
+     * For an item of a private room: the public X25519 key of the link, made by the creator\'s browser, as base64 of  32 bytes.
+     */
+    'linkPublicKey'?: string | null;
+    /**
+     * For an item of a private room: the private key of the link, sealed by the creator\'s browser under the secret that  stays after `#` in the link\'s address, and with the password when the link has one.
+     */
+    'linkPrivateKeyEnc'?: string | null;
+    /**
+     * For an item of a private room: SHA-256 of the proof value derived from the link\'s secret, as base64 of 32 bytes.
+     */
+    'linkProofHash'?: string | null;
+    /**
+     * For an item of a private room: whether a visitor has to type a password, which never reaches the server.
+     */
+    'passwordRequired'?: boolean | null;
+    /**
+     * For an item of a private room: the link\'s secret wrapped by the browser for the room owner and room managers,  one wrap per user, so that each of them can copy the full address later.
+     */
+    'linkSecretWraps'?: Array<LinkSecretWrapRequest> | null;
 }
 
 

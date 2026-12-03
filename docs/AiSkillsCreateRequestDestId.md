@@ -1,20 +1,18 @@
-# AiProjectModel
+# AiSkillsCreateRequestDestId
 
-The project\'s own model; `null` when the project runs on the portal default.
+The integer id of the Instructions room the skill is created in.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**profile** | [**AiProjectModelProfile**](AiProjectModelProfile.md) |  | [default to undefined]
 
 ## Example
 
 ```typescript
-import { AiProjectModel } from '@onlyoffice/docspace-api-sdk';
+import { AiSkillsCreateRequestDestId } from '@onlyoffice/docspace-api-sdk';
 
-const instance: AiProjectModel = {
-    profile,
+const instance: AiSkillsCreateRequestDestId = {
 };
 ```
 

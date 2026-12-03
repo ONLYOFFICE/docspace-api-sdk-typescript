@@ -77,13 +77,13 @@ export type FolderDto = FileEntryDto &  {
      */
     'parentId'?: number;
     /**
-     * How many files lie directly in the folder, without counting the subfolders. The roots of the `Rooms`, room  templates, default templates and AI agents sections always report 0, because the number is not collected for  them.
+     * How many files lie directly in the folder, without counting the subfolders. Always 0 for an AI project, whose  files no listing shows, and for the roots of the `Rooms`, room templates, default templates, AI agents and AI  rooms sections, for which the number is not collected.
      * @type {number}
      * @memberof FolderDto
      */
     'filesCount'?: number;
     /**
-     * How many subfolders lie directly in the folder. For an AI room the two service subfolders it always holds are  subtracted, so the number matches what a listing of it shows, and the roots of the `Rooms`, templates and AI  agents sections report 0.
+     * How many subfolders lie directly in the folder. For an AI room the two service subfolders it always holds are  subtracted, so the number matches what a listing of it shows. Always 0 for an AI project, whose thread folders  no listing shows, and for the roots of the `Rooms`, room templates, default templates, AI agents and AI rooms  sections.
      * @type {number}
      * @memberof FolderDto
      */
@@ -185,7 +185,7 @@ export type FolderDto = FileEntryDto &  {
      */
     'isCustomQuota'?: boolean | null;
     /**
-     * How much the files of the room take, in bytes, as of the last time the counter was recomputed. The counter is  refreshed when a file operation finishes, so a read right after an upload or a deletion can still report the  previous figure. Null for a folder that is not a room.
+     * How much the files of the room take, in bytes, as of the last time the counter was recomputed. The counter is  refreshed when a file operation finishes, so a read right after an upload or a deletion can still report the  previous figure. Null for a folder that is not a room, and for an AI project the caller may not edit: the files  of a project belong to the members who added them, so only who manages the project sees their total.
      * @type {number}
      * @memberof FolderDto
      */
@@ -233,6 +233,12 @@ export type FolderDto = FileEntryDto &  {
      * @memberof FolderDto
      */
     'originalFormId'?: number | null;
+    /**
+     * How many AI projects use the room as a source. Every project the room is linked to is counted, the ones the  caller may not read included, so the number can be higher than the list of `GET  api/2.0/files/rooms/{id}/projects` is long. 0 means that no project uses the room. Filled in for a Knowledge  and an Instructions room only: null for every other room type, an AI project included, and for a folder that  is not a room.
+     * @type {number}
+     * @memberof FolderDto
+     */
+    'linkedProjectsCount'?: number | null;
 };
 
 

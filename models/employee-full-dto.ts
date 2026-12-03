@@ -77,7 +77,7 @@ export type EmployeeFullDto = EmployeeDto &  {
      */
     'email'?: string | null;
     /**
-     * The list of user contacts.
+     * The list of user contacts. Not returned to a User or a Guest for another account, as they have no access to  the contacts of the portal.
      * @type {Array<Contact>}
      * @memberof EmployeeFullDto
      */
@@ -107,19 +107,19 @@ export type EmployeeFullDto = EmployeeDto &  {
      */
     'department'?: string | null;
     /**
-     * The list of user groups.
+     * The list of user groups. Not returned to a User or a Guest for another account.
      * @type {Array<GroupSummaryDto>}
      * @memberof EmployeeFullDto
      */
     'groups'?: Array<GroupSummaryDto> | null;
     /**
-     * The user location.
+     * The user location. Not returned to a User or a Guest for another account.
      * @type {string}
      * @memberof EmployeeFullDto
      */
     'location'?: string | null;
     /**
-     * The user notes.
+     * The user notes. Not returned to a User or a Guest for another account.
      * @type {string}
      * @memberof EmployeeFullDto
      */
@@ -173,13 +173,13 @@ export type EmployeeFullDto = EmployeeDto &  {
      */
     'cultureName'?: string | null;
     /**
-     * The user mobile phone number.
+     * The user mobile phone number. Not returned to a User or a Guest for another account.
      * @type {string}
      * @memberof EmployeeFullDto
      */
     'mobilePhone'?: string | null;
     /**
-     * The mobile phone activation status.
+     * The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them.
      * @type {MobilePhoneActivationStatus}
      * @memberof EmployeeFullDto
      */

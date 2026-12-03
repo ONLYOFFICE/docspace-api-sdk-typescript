@@ -12,6 +12,10 @@ Name | Type | Description | Notes
 **expirationDate** | [**ApiDateTime**](ApiDateTime.md) | The moment the link stops working, written with the offset of the portal time zone. Null when the link was  left without an end. | [optional] [default to undefined]
 **linkType** | [**LinkType**](LinkType.md) | Which of the two jobs the link does: letting somebody into the room as a member, or handing out the entry  itself. The counters of uses are filled in for the first kind only. | [optional] [default to undefined]
 **password** | **string** | The password a visitor has to send before the link resolves, readable only by those who may manage the link.  Empty when the link asks for none. | [optional] [default to undefined]
+**passwordRequired** | **boolean** | For an external link of an item in a private room, whether its visitor has to type a password. Such a link  never has `password`: the password stays in the browser of whoever set it. Null on every other link. | [optional] [default to undefined]
+**linkPublicKey** | **string** | For an external link of an item in a private room, the public X25519 key of the link as base64 of 32 bytes: the  key that file keys are wrapped for when they are issued to the link. Null on every other link. | [optional] [default to undefined]
+**linkSecretWrap** | [**LinkSecretWrapDto**](LinkSecretWrapDto.md) | For an external link of an item in a private room: the link\'s secret wrapped for the caller, who manages the  room\'s links. Null when no manager has wrapped it for the caller yet, and on every other link. | [optional] [default to undefined]
+**managersWithoutLinkSecretWrap** | **Array&lt;string&gt;** | For an external link of an item in a private room: the room owner and room managers the link\'s secret is not  wrapped for, ordered by id; a manager who has the address can wrap it for them. Empty when every one has a wrap,  null on every other link. | [optional] [default to undefined]
 **denyDownload** | **boolean** | Whether visitors coming through this link may only read the entry in the editor and not download or print it. | [optional] [default to undefined]
 **isExpired** | **boolean** | Whether the moment in `expirationDate` has already passed, which leaves the link in place but refuses  everybody who opens it. | [optional] [default to undefined]
 **primary** | **boolean** | Whether this is the one link the entry always keeps: a public or a form-filling room is given it at creation,  and deleting it there only makes a new one. | [optional] [default to undefined]
@@ -32,6 +36,10 @@ const instance: FileShareLink = {
     expirationDate,
     linkType,
     password,
+    passwordRequired,
+    linkPublicKey,
+    linkSecretWrap,
+    managersWithoutLinkSecretWrap,
     denyDownload,
     isExpired,
     primary,

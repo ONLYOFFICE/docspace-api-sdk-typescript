@@ -63,7 +63,7 @@ export interface AiActionArgs {
      */
     'contextRooms'?: Array<AiContextRoomRef>;
     /**
-     * Knowledge rooms connected to the chat; the knowledge search tool of the round is limited to them. Each `id` has to be a DocSpace room id.
+     * Knowledge rooms connected to the chat; the knowledge search tool of the round is limited to them. Each `id` has to be a DocSpace room id. The first 20 distinct ids are used and any further entry is ignored.
      */
     'knowledgeRooms'?: Array<AiKnowledgeRoomRef>;
     /**
@@ -72,7 +72,12 @@ export interface AiActionArgs {
      */
     'knowledgeRoom'?: AiKnowledgeRoomRef;
     /**
-     * The folder connected to the chat as the round\'s context. It becomes the location the model is told the user works in, and the entry the round is attributed to.
+     * The folders and rooms connected to the chat as the round\'s data sources. Each is read again under the caller\'s credentials, so only its `id` is trusted; one that is gone or that the caller cannot read is left out. The first 20 distinct ids are used and any further entry is ignored.
+     */
+    'folderContexts'?: Array<AiFolderContextRef>;
+    /**
+     * A single data source, as an older client sends it. Read as a list of one when `folderContexts` is absent; send `folderContexts` instead.
+     * @deprecated
      */
     'folderContext'?: AiFolderContextRef;
     /**

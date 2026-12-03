@@ -18,11 +18,17 @@
  *
  */
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { AiOpenaiChatCompletions403ResponseError } from './ai-openai-chat-completions403-response-error';
 
-export interface AiOpenaiChatCompletions403Response {
-    'error': AiOpenaiChatCompletions403ResponseError;
-}
+/**
+ * What a `ContextRoom` connected as a data source is.
+ */
+
+export const AiContextRoomKind = {
+    Room: 'room',
+    Folder: 'folder',
+} as const;
+
+export type AiContextRoomKind = typeof AiContextRoomKind[keyof typeof AiContextRoomKind];
+
+
 

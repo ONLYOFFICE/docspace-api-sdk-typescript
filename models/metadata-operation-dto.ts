@@ -36,7 +36,7 @@ export interface MetadataOperationDto {
      */
     'isCompleted'?: boolean;
     /**
-     * The operation error message.
+     * Why the operation failed: the text of a refusal, such as a missing folder or a lack of rights, or a generic text  for any other failure, a cancelled pass included. Null while it runs and after it succeeds.
      */
     'error'?: string | null;
     /**

@@ -34,7 +34,7 @@ export interface FormSubmissionsDto {
      */
     'metadata'?: Array<FormMetadataDto> | null;
     /**
-     * One entry per completed copy, ordered by the copy number that `formsData` carries. An empty list means nothing  has been completed for the version that is currently being filled; the copies of earlier versions of the form  are not reported here.
+     * One entry per completed copy, ordered by the copy number that `formsData` carries. An empty list means nothing  has been completed for the version that is currently being filled; the copies of earlier versions of the form  are not reported here, only in the spreadsheet report.
      */
     'submissions'?: Array<FormResultsDto> | null;
 }

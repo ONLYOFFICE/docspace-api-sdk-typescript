@@ -26,19 +26,21 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AiApproveToolCallRequest } from '../../models';
 // @ts-ignore
-import type { AiChatEvent } from '../../models';
-// @ts-ignore
 import type { AiErrorResponse } from '../../models';
 // @ts-ignore
 import type { AiOpenAIStreamChunk } from '../../models';
 // @ts-ignore
 import type { AiRegenerateStreamRequest } from '../../models';
 // @ts-ignore
+import type { AiSend409Response } from '../../models';
+// @ts-ignore
 import type { AiSendCustomRequest } from '../../models';
 // @ts-ignore
 import type { AiSendRequest } from '../../models';
 // @ts-ignore
 import type { AiSendStreamBody } from '../../models';
+// @ts-ignore
+import type { AiSendWithStream200Response } from '../../models';
 // @ts-ignore
 import type { AiThreadMessageLike } from '../../models';
 // @ts-ignore
@@ -142,7 +144,7 @@ export const AIApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread\'s tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+         * Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply\'s `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message\'s content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
          * @summary Regenerate stream
          * @param {AiRegenerateStreamRequest} aiRegenerateStreamRequest 
          * @param {*} [options] Override http request option.
@@ -232,7 +234,7 @@ export const AIApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
+         * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
          * @summary Send custom
          * @param {AiSendCustomRequest} aiSendCustomRequest 
          * @param {*} [options] Override http request option.
@@ -322,7 +324,7 @@ export const AIApiAxiosParamCreator = function (configuration?: Configuration) {
             };
         },
         /**
-         * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+         * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
          * @summary Stream a chat in OpenAI format
          * @param {AiSendStreamBody} aiSendStreamBody 
          * @param {*} [options] Override http request option.
@@ -385,7 +387,7 @@ export const AIApiFp = function(configuration?: Configuration) {
          * REST API Reference for aiApproveToolCall operation
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-approve-tool-call/
          */
-        async aiApproveToolCall(aiApproveToolCallRequest: AiApproveToolCallRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiChatEvent>> {
+        async aiApproveToolCall(aiApproveToolCallRequest: AiApproveToolCallRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSendWithStream200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.aiApproveToolCall(aiApproveToolCallRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AIApi.aiApproveToolCall']?.[localVarOperationServerIndex]?.url;
@@ -400,14 +402,14 @@ export const AIApiFp = function(configuration?: Configuration) {
          * REST API Reference for aiDenyToolCall operation
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-deny-tool-call/
          */
-        async aiDenyToolCall(aiToolCallData: AiToolCallData, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiChatEvent>> {
+        async aiDenyToolCall(aiToolCallData: AiToolCallData, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSendWithStream200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.aiDenyToolCall(aiToolCallData, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AIApi.aiDenyToolCall']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread\'s tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+         * Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply\'s `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message\'s content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
          * @summary Regenerate stream
          * @param {AiRegenerateStreamRequest} aiRegenerateStreamRequest 
          * @param {*} [options] Override http request option.
@@ -415,7 +417,7 @@ export const AIApiFp = function(configuration?: Configuration) {
          * REST API Reference for aiRegenerateStream operation
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-regenerate-stream/
          */
-        async aiRegenerateStream(aiRegenerateStreamRequest: AiRegenerateStreamRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiChatEvent>> {
+        async aiRegenerateStream(aiRegenerateStreamRequest: AiRegenerateStreamRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSendWithStream200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.aiRegenerateStream(aiRegenerateStreamRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AIApi.aiRegenerateStream']?.[localVarOperationServerIndex]?.url;
@@ -437,7 +439,7 @@ export const AIApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
+         * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
          * @summary Send custom
          * @param {AiSendCustomRequest} aiSendCustomRequest 
          * @param {*} [options] Override http request option.
@@ -460,14 +462,14 @@ export const AIApiFp = function(configuration?: Configuration) {
          * REST API Reference for aiSendWithStream operation
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream/
          */
-        async aiSendWithStream(aiSendStreamBody: AiSendStreamBody, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiChatEvent>> {
+        async aiSendWithStream(aiSendStreamBody: AiSendStreamBody, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSendWithStream200Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.aiSendWithStream(aiSendStreamBody, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AIApi.aiSendWithStream']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+         * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
          * @summary Stream a chat in OpenAI format
          * @param {AiSendStreamBody} aiSendStreamBody 
          * @param {*} [options] Override http request option.
@@ -500,7 +502,7 @@ export const AIApiFactory = function (configuration?: Configuration, basePath?: 
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-approve-tool-call/
          * @throws {RequiredError}
          */
-        aiApproveToolCall(requestParameters: AIApiAiApproveToolCallRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiChatEvent> {
+        aiApproveToolCall(requestParameters: AIApiAiApproveToolCallRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiSendWithStream200Response> {
             return localVarFp.aiApproveToolCall(requestParameters.aiApproveToolCallRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -512,11 +514,11 @@ export const AIApiFactory = function (configuration?: Configuration, basePath?: 
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-deny-tool-call/
          * @throws {RequiredError}
          */
-        aiDenyToolCall(requestParameters: AIApiAiDenyToolCallRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiChatEvent> {
+        aiDenyToolCall(requestParameters: AIApiAiDenyToolCallRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiSendWithStream200Response> {
             return localVarFp.aiDenyToolCall(requestParameters.aiToolCallData, options).then((request) => request(axios, basePath));
         },
         /**
-         * Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread\'s tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+         * Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply\'s `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message\'s content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
          * @summary Regenerate stream
          * @param {AIApiAiRegenerateStreamRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -524,7 +526,7 @@ export const AIApiFactory = function (configuration?: Configuration, basePath?: 
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-regenerate-stream/
          * @throws {RequiredError}
          */
-        aiRegenerateStream(requestParameters: AIApiAiRegenerateStreamRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiChatEvent> {
+        aiRegenerateStream(requestParameters: AIApiAiRegenerateStreamRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiSendWithStream200Response> {
             return localVarFp.aiRegenerateStream(requestParameters.aiRegenerateStreamRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -540,7 +542,7 @@ export const AIApiFactory = function (configuration?: Configuration, basePath?: 
             return localVarFp.aiSend(requestParameters.aiSendRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
+         * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
          * @summary Send custom
          * @param {AIApiAiSendCustomRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -560,11 +562,11 @@ export const AIApiFactory = function (configuration?: Configuration, basePath?: 
          * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-send-with-stream/
          * @throws {RequiredError}
          */
-        aiSendWithStream(requestParameters: AIApiAiSendWithStreamRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiChatEvent> {
+        aiSendWithStream(requestParameters: AIApiAiSendWithStreamRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiSendWithStream200Response> {
             return localVarFp.aiSendWithStream(requestParameters.aiSendStreamBody, options).then((request) => request(axios, basePath));
         },
         /**
-         * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+         * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
          * @summary Stream a chat in OpenAI format
          * @param {AIApiAiSendWithStreamOpenAIRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -708,7 +710,7 @@ export class AIApi extends BaseAPI {
     }
 
     /**
-     * Re-rolls the last assistant reply of an existing thread: every message after the last user message - the previous reply and any tool-call hops - is dropped, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. The dropped messages are gone for good, so this is a destructive operation on the thread\'s tail rather than a retry that keeps both answers. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+     * Re-rolls the last assistant reply of an existing thread: the previous reply and any tool-call hops after the last user message are replaced, and a fresh reply is streamed as newline-delimited `ChatEvent` objects against the unchanged prompt. The thread has to exist already, `threadId` is required, and no title is generated. A finished previous reply is kept as an earlier version in the new reply\'s `metadata.custom.replyVersions`, so the user can switch back to it; only the active version is the message\'s content and the history the model gets next. Unlike `send-with-stream` the profile is not verified before the stream opens, so an unusable model surfaces as an error frame inside the 200 rather than as a 4xx. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
      * @summary Regenerate stream
      * @param {AIAIApiAiRegenerateStreamRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -732,7 +734,7 @@ export class AIApi extends BaseAPI {
     }
 
     /**
-     * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId` when it resolves, otherwise the `Default` assignment slot. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
+     * Runs a free-form one-turn call against a system prompt supplied in the request, with no thread, no history and nothing persisted. The model is the explicit `profileId`, which has to name an existing profile, or the `Default` assignment slot when none is sent. `systemPrompt` is required and `userMessage` has to carry text or an attachment, or the call answers 400 before anything runs. The shape of the answer depends on the body rather than on the route: with `isStream: true` it arrives as a newline-delimited stream of chat events, and without it as a single JSON document, so a client has to handle both; `isStream` has to be a real boolean when sent, a string is refused. With no thread there is no scope either: the entry the round is attributed to is `actionArgs.entityId`, which only this operation reads. Use `POST api/2.0/ai/ai/send` when the prompt should come from the portal\'s own action configuration instead of from the caller.
      * @summary Send custom
      * @param {AIAIApiAiSendCustomRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -756,7 +758,7 @@ export class AIApi extends BaseAPI {
     }
 
     /**
-     * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the profile pre-flight are identical, and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Unlike `send-with-stream` it does not reject an empty user message and does not enforce the per-kind attachment cap, so validate both before calling. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
+     * The same chat round as `send-with-stream`, re-encoded as a server-sent-events stream of OpenAI `chat.completion.chunk` objects terminated by a `[DONE]` sentinel. Thread handling, persistence, title generation and the checks made before the stream opens are identical - an empty user message, more attachments than the per-kind cap and a new thread that cannot be created are refused the same way - and a tool call ends the stream with `finish_reason: tool_calls` instead of a pause event - resume it through the same approve and deny operations. Choose this route only for a client that already speaks the OpenAI wire format; `POST api/2.0/ai/ai/send-with-stream` is the native one. The skills of the Instructions rooms in `actionArgs.contextRooms` are read again for the round, so the list only has to name the rooms; when `entityId` names an AI project, the project\'s own linked rooms replace `actionArgs.contextRooms` and `actionArgs.knowledgeRooms`, and its model replaces `profileId`.
      * @summary Stream a chat in OpenAI format
      * @param {AIAIApiAiSendWithStreamOpenAIRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

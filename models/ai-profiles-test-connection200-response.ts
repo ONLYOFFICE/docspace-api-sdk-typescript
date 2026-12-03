@@ -23,6 +23,13 @@
 import type { AiProfilesTestConnection200ResponseAnyOf } from './ai-profiles-test-connection200-response-any-of';
 
 export interface AiProfilesTestConnection200Response {
+    /**
+     * The field of the profile the provider refused, when the engine can tell.
+     */
+    'field'?: string;
+    /**
+     * Why the test failed.
+     */
     'message'?: string;
 }
 

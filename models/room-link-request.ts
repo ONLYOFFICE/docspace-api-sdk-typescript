@@ -26,6 +26,9 @@ import type { ApiDateTime } from './api-date-time';
 import type { FileShare } from './file-share';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { LinkSecretWrapRequest } from './link-secret-wrap-request';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { LinkType } from './link-type';
 
 /**
@@ -41,7 +44,7 @@ export interface RoomLinkRequest {
      */
     'access'?: FileShare;
     /**
-     * When the link stops working, written with the offset of the portal time zone. A date already past is dropped  silently for an external link and refused for an invitation link, and a date further ahead than the portal  allows is refused as well; leaving it out means the link does not expire.
+     * When the link stops working, written with the offset of the portal time zone. A date already past is ignored  for an external link and refused for an invitation link, and a date further ahead than the portal  allows is refused as well; leaving it out means the link does not expire.
      */
     'expirationDate'?: ApiDateTime;
     /**
@@ -60,6 +63,26 @@ export interface RoomLinkRequest {
      * The password an external link asks for before it opens the room. An empty value leaves the link open to anyone  who has the address, and the password is never returned when links are listed.
      */
     'password'?: string | null;
+    /**
+     * For an item of a private room: the public X25519 key of the link, made by the creator\'s browser, as base64 of  32 bytes.
+     */
+    'linkPublicKey'?: string | null;
+    /**
+     * For an item of a private room: the private key of the link, sealed by the creator\'s browser under the secret that  stays after `#` in the link\'s address, and with the password when the link has one.
+     */
+    'linkPrivateKeyEnc'?: string | null;
+    /**
+     * For an item of a private room: SHA-256 of the proof value derived from the link\'s secret, as base64 of 32 bytes.
+     */
+    'linkProofHash'?: string | null;
+    /**
+     * For an item of a private room: whether a visitor has to type a password, which never reaches the server.
+     */
+    'passwordRequired'?: boolean | null;
+    /**
+     * For an item of a private room: the link\'s secret wrapped by the browser for the room owner and room managers,  one wrap per user, so that each of them can copy the full address later.
+     */
+    'linkSecretWraps'?: Array<LinkSecretWrapRequest> | null;
     /**
      * Whether people arriving through the link are stopped from downloading and printing what they open. They can  still read the documents in the editor.
      */

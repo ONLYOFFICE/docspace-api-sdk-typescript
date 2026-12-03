@@ -32,7 +32,7 @@ export interface EncryptionKeyDto {
      */
     'userId'?: string;
     /**
-     * When this key material was written. Rotating the pair refreshes it, so it dates the material that is being  reported rather than the first appearance of the identifier. A pair stored before key sets existed (the one with  the all-zero identifier) has no recorded date and reports `0001-01-01T00:00:00` until it is rotated.
+     * When this key material was written. Rotating the pair refreshes it, so it dates the material that is being  reported rather than the first appearance of the identifier. A pair stored before key sets existed (the one with  the all-zero identifier) has no recorded date and reports `0001-01-01T00:00:00` until it is rotated. The entry  of a link (`isLink` true) has no date of its own and reports the time of the answer.
      */
     'date'?: string;
     /**
@@ -47,5 +47,13 @@ export interface EncryptionKeyDto {
      * The crypto engine this material was issued for, as a braced GUID. The engine is portal-wide, so the same value  comes back for every key of every member.
      */
     'cryptoEngineId'?: string | null;
+    /**
+     * True when the entry is an external link of a private room or of an item in it, not a member\'s key. Then  `id` and `userId` are the link\'s id, `publicKey` is its public key, and there is never a private half. A client  wraps the key of a file for each link that covers the file. The field is absent for a member\'s key.
+     */
+    'isLink'?: boolean | null;
+    /**
+     * The key of the file, wrapped for the link by the member who issued it. It is present only on the link entry that  a visitor of a link gets for a file. Null means that no member has wrapped the key for the link yet, so the file  cannot be opened through the link for now.
+     */
+    'fileKeyEnc'?: string | null;
 }
 

@@ -34,6 +34,10 @@ import type { AiMetaGenerate200Response } from '../../models';
 // @ts-ignore
 import type { AiMetaGenerate402Response } from '../../models';
 // @ts-ignore
+import type { AiMetaGenerate422Response } from '../../models';
+// @ts-ignore
+import type { AiMetaGenerate502Response } from '../../models';
+// @ts-ignore
 import type { AiMetaGenerateRequest } from '../../models';
 /**
  * MetadataApi - axios parameter creator

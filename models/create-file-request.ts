@@ -36,7 +36,7 @@ export interface CreateFileRequest {
      */
     'enableExternalExt'?: boolean;
     /**
-     * A ready form from the form gallery of the portal to copy instead of a template, named by the identifier the  gallery reports for it. It takes precedence over `templateId`; 0 means no form.
+     * A template of the template gallery of the installation to copy, named by the identifier the gallery reports for  it; 0 means none.
      */
     'formId'?: number;
 }

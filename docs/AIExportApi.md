@@ -50,18 +50,20 @@ const { status, data } = await apiInstance.aiExportTextToDocx(
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**202** | Confirms the export was queued. The file arrives in the target folder later, announced by a folder-modified socket event. |  -  |
-|**400** | `title`, `content` or `folderId` is missing, or `format` is not one of `Docx`, `Pdf`, `Md`. |  -  |
+|**400** | `title`, `content` or `folderId` is missing, or `format` is not one of `Docx`, `Pdf`, `Md`. A body that is not valid JSON is refused with 400 as well. |  -  |
 |**401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 |**403** | AI is disabled for this portal, the caller is a guest, or the room named by `entityId` is one the caller cannot open. Relayed from the DocSpace AI service or the Files API. |  -  |
 |**413** | The transcript is larger than 15 MB, this route\'s own parser limit. |  -  |
 |**500** | Unhandled failure. The reason is logged server-side and never echoed back. |  -  |
+|**502** | The AI provider could not be reached or answered with a failure of its own, or a DocSpace service answered with a body this service cannot read. |  -  |
+|**503** | The DocSpace AI service or the Files API is unavailable; its status is relayed as it came. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

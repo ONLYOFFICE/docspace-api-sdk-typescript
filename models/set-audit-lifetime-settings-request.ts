@@ -20,7 +20,7 @@
 
 
 /**
- * How long the portal keeps its two security logs.
+ * The lifetimes of the portal\'s two security logs: how long login events are kept, and how far back the recent audit  events and the audit trail report reach.
  */
 export interface SetAuditLifetimeSettingsRequest {
     /**
@@ -28,7 +28,7 @@ export interface SetAuditLifetimeSettingsRequest {
      */
     'loginHistoryLifeTime'?: number;
     /**
-     * How many days audit trail events are kept, from 1 to 180.
+     * How many days back the recent audit events and the audit trail report reach, from 1 to 180.
      */
     'auditTrailLifeTime'?: number;
     /**

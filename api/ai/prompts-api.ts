@@ -40,6 +40,12 @@ import type { AiPromptFolder } from '../../models';
 // @ts-ignore
 import type { AiPromptMutationResult } from '../../models';
 // @ts-ignore
+import type { AiPromptsCreate400Response } from '../../models';
+// @ts-ignore
+import type { AiPromptsCreateFolder400Response } from '../../models';
+// @ts-ignore
+import type { AiPromptsImportBundle400Response } from '../../models';
+// @ts-ignore
 import type { AiPromptsImportBundleRequest } from '../../models';
 // @ts-ignore
 import type { AiPromptsMoveRequest } from '../../models';

@@ -37,10 +37,10 @@ export interface PageableClientInfoResponse {
     /**
      * The cursor to send back as last_client_id to ask for the next page, together with last_created_on. It is null when the page is empty.
      */
-    'last_client_id'?: string;
+    'last_client_id'?: string | null;
     /**
      * The cursor to send back as last_created_on to ask for the next page, together with last_client_id. It is null when the page is empty.
      */
-    'last_created_on'?: string;
+    'last_created_on'?: string | null;
 }
 

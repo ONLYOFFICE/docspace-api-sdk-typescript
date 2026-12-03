@@ -33,6 +33,7 @@ export * from './api/ai/profiles-api';
 export * from './api/ai/prompts-api';
 export * from './api/ai/settings-api';
 export * from './api/ai/skills-api';
+export * from './api/ai/templates-api';
 export * from './api/ai/threads-api';
 export * from './api/ai/tools-api';
 export * from './api/ai/vectorization-api';

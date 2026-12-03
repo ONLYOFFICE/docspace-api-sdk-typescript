@@ -25,9 +25,9 @@ import type { AiSkillsGenerateRequestDestId } from './ai-skills-generate-request
 export interface AiSkillsGenerateRequest {
     'destId': AiSkillsGenerateRequestDestId;
     /**
-     * The skill\'s title, at most 64 characters; its kebab-case form is the skill\'s name.
+     * The skill\'s title, at most 64 characters; its kebab-case form is the skill\'s name. Optional: the model titles the skill when it is absent or empty.
      */
-    'title': string;
+    'title'?: string;
     /**
      * What the skill should do, at most 2000 characters; a specification for the model.
      */

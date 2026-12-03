@@ -19,22 +19,24 @@
  */
 
 
-export interface AiProjectModelProfile {
+export interface AiOpenaiChatCompletions400ResponseError {
+    [key: string]: any;
+
     /**
-     * The profile id.
+     * Human-readable description of the failure.
      */
-    'id': string;
+    'message': string;
     /**
-     * The profile name; empty when the profile is gone.
+     * OpenAI error class, for example `invalid_request_error`.
      */
-    'name': string;
+    'type': string;
     /**
-     * The provider type of the profile; `null` when the profile is gone.
+     * Machine-readable code, when the provider supplies one.
      */
-    'provider': string | null;
+    'code'?: string | null;
     /**
-     * `false` when the profile is gone or cannot chat: the project\'s rounds are refused.
+     * The request parameter at fault, when the failure names one.
      */
-    'available': boolean;
+    'param'?: string | null;
 }
 

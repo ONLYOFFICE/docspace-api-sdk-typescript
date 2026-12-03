@@ -42,11 +42,13 @@ Name | Type | Description | Notes
 **confirmDelete** | **boolean** | Whether the caller asked to be prompted before a deletion. Written by `PUT api/2.0/files/changedeleteconfrim`. | [optional] [default to undefined]
 **enableThirdParty** | **boolean** | Whether this portal allows third-party storages to be connected at all. It is set portal-wide by an  administrator, so a member sees it as read-only. | [optional] [default to undefined]
 **externalShare** | **boolean** | Whether links that open an entry without a portal account may be created in this portal. Set portal-wide by an  administrator. | [optional] [default to undefined]
+**privateRoomLinks** | **boolean** | Whether external links of items in private rooms may be created and opened in this portal. Set portal-wide by a  DocSpace admin, separately from `externalShare`; while it is false, the links stored before stay and open nothing. | [optional] [default to undefined]
 **externalShareSocialMedia** | **boolean** | Whether the share-to-network buttons are offered next to an external link. It is reported as false whenever  external sharing itself is off. | [optional] [default to undefined]
 **storeOriginalFiles** | **boolean** | Whether the caller\'s uploads keep the original file when the portal converts them. With false the conversion  replaces the uploaded file with a new version of it. | [optional] [default to undefined]
 **keepNewFileName** | **boolean** | Whether the caller asked for new documents to be created with the default name instead of being prompted for  one. | [optional] [default to undefined]
 **displayFileExtension** | **boolean** | Whether the caller asked to see extensions in file titles. Stored titles always carry the extension whatever  this says. | [optional] [default to undefined]
 **showQuickActions** | **boolean** | Specifies whether to display the quick action buttons. | [optional] [default to undefined]
+**deepLinkHandlingMode** | [**DeepLinkHandlingMode**](DeepLinkHandlingMode.md) | How the caller chose to open documents in a mobile browser: ask each time, stay in the browser, or open the  mobile app. `ProvideChoice` for an account that never chose and for an external-link visitor without a session.  The value is the caller\'s own, whatever the portal mode of `GET api/2.0/settings/deeplink`; the app applies it  only while that mode is `ProvideChoice`. | [optional] [default to undefined]
 **convertNotify** | **boolean** | Whether the caller is told about the result of a conversion. There is no operation in this document that  writes it. | [optional] [default to undefined]
 **hideConfirmCancelOperation** | **boolean** | Whether the prompt shown before a running operation is abandoned is hidden for the caller. | [optional] [default to undefined]
 **hideConfirmConvertSave** | **boolean** | Whether the prompt that offers to keep a copy in the original format on conversion is hidden for the caller.  Once true it cannot be turned back through the API. | [optional] [default to undefined]
@@ -115,11 +117,13 @@ const instance: FilesSettingsDto = {
     confirmDelete,
     enableThirdParty,
     externalShare,
+    privateRoomLinks,
     externalShareSocialMedia,
     storeOriginalFiles,
     keepNewFileName,
     displayFileExtension,
     showQuickActions,
+    deepLinkHandlingMode,
     convertNotify,
     hideConfirmCancelOperation,
     hideConfirmConvertSave,

@@ -67,6 +67,10 @@ export interface FileEntryBaseDto {
      */
     'sharedExternal'?: boolean;
     /**
+     * For a private room or an item in one, read by the room owner or a room manager: how many external links are set  on this entry itself, not counting revoked or expired ones and links of the folders around it. A link that a gate  keeps closed (an archived room, the portal setting) still counts. The field is absent for every other reader and  entry.
+     */
+    'externalLinksCount'?: number | null;
+    /**
      * Whether the entry is reachable because the room or folder around it is shared, rather than through rights of  its own. A copy or a move takes the entry out of that scope.
      */
     'parentShared'?: boolean;

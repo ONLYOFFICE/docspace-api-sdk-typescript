@@ -18,6 +18,9 @@
  *
  */
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AiEditorToolsCallRequestKnowledgeRoomIdsInner } from './ai-editor-tools-call-request-knowledge-room-ids-inner';
 
 export interface AiEditorToolsCallRequest {
     /**
@@ -32,5 +35,9 @@ export interface AiEditorToolsCallRequest {
      * Room the call is scoped to. Left out for a portal-wide call.
      */
     'entityId'?: string;
+    /**
+     * Knowledge rooms the editor\'s chat has connected, the same ones it passed to the tools endpoint. They scope the knowledge search: without them that tool is not known here and its call is rejected with 400. Values that are not positive integer ids are skipped, duplicates count once, and only the first 20 are read.
+     */
+    'knowledgeRoomIds'?: Array<AiEditorToolsCallRequestKnowledgeRoomIdsInner>;
 }
 

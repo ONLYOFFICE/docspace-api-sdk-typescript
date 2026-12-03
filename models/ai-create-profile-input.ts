@@ -85,6 +85,10 @@ export interface AiCreateProfileInput {
      */
     'useResponsesApi'?: boolean;
     /**
+     * Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict.
+     */
+    'strictTools'?: boolean;
+    /**
      * Whether this profile uses a cloud-hosted provider (e.g. ONLYOFFICE DocSpace).
      */
     'isCloudProvider'?: boolean;

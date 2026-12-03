@@ -20,12 +20,22 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AiProjectModelProfile } from './ai-project-model-profile';
+import type { AiErrorResponse } from './ai-error-response';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AiMetaGenerate422ResponseAnyOf } from './ai-meta-generate422-response-any-of';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AiMetaGenerate422ResponseAnyOfSkippedInner } from './ai-meta-generate422-response-any-of-skipped-inner';
 
-/**
- * The project\'s own model; `null` when the project runs on the portal default.
- */
-export interface AiProjectModel {
-    'profile': AiProjectModelProfile | null;
+export interface AiMetaGenerate422Response {
+    /**
+     * The error message, ready to be shown to the caller.
+     */
+    'error': string;
+    /**
+     * The entries that were left out, each with the reason.
+     */
+    'skipped': Array<AiMetaGenerate422ResponseAnyOfSkippedInner>;
 }
 

@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **enterprise** | **boolean** | Whether the installation runs on an Enterprise licence file, which is what makes the licence operations  under `api/2.0/settings/license` usable. | [optional] [default to undefined]
 **developer** | **boolean** | Whether the installation runs on a Developer licence, an Enterprise licence meant for embedding rather  than for production use. | [optional] [default to undefined]
 **id** | **number** | The identifier of the subscription record itself, for quoting when a charge has to be traced. It is filled  in for a caller with the portal-settings right only, and nothing accepts it as an argument. | [optional] [default to undefined]
-**state** | [**TariffState**](TariffState.md) | How the subscription stands: on trial, paid, inside the grace period that follows the due date, or unpaid.  It is the one field every caller gets, whatever their role, so a client can warn about payment without  needing administrator rights. | [optional] [default to undefined]
+**state** | [**TariffState**](TariffState.md) | How the subscription stands: on trial, paid, inside the grace period that follows the due date, or unpaid.  Every caller gets it and `restricted`, whatever their role, so a client can warn about payment without  needing administrator rights. | [optional] [default to undefined]
+**restricted** | **boolean** | Whether the subscription limits the portal now. While it is true, the portal cannot add accounts of any type  (DocSpace admins, room admins, users, guests), give an account a paid type, add rooms or AI agents, buy add-ons  to the plan, start the Docs Connect trial, price or make the move to Docs Connect Dev Pack, or read or move the  subscription balance to the wallet. Scheduled backups and add-on renewals stop. Paying for the plan itself stays  open. It is true when the subscription is unpaid. Inside the grace period it is false only for a customer whose  payment method settles days after the charge. That needs an answer from billing in the last grace days plus one.  A client shows the grace period by `state` and limits its controls by this flag. | [optional] [default to undefined]
 **dueDate** | [**ApiDateTime**](ApiDateTime.md) | When the current period ends, in the portal time zone. It is filled in for a room or DocSpace  administrator only, and set to the largest value a date can hold for a subscription that never ends. | [optional] [default to undefined]
 **delayDueDate** | [**ApiDateTime**](ApiDateTime.md) | When the grace period after `dueDate` runs out and the portal is cut off, in the portal time zone. Filled  in under the same conditions as `dueDate`, and equal to it when the plan grants no grace period. | [optional] [default to undefined]
 **licenseDate** | [**ApiDateTime**](ApiDateTime.md) | When the licence file behind the subscription was issued, in the portal time zone. It is meaningful on a  server installation and filled in for a caller with the portal-settings right only. | [optional] [default to undefined]
@@ -28,6 +29,7 @@ const instance: TariffDto = {
     developer,
     id,
     state,
+    restricted,
     dueDate,
     delayDueDate,
     licenseDate,

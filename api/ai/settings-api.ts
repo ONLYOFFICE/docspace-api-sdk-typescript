@@ -26,6 +26,12 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { AiErrorResponse } from '../../models';
 // @ts-ignore
+import type { AiSettingsGetDocumentAgent200Response } from '../../models';
+// @ts-ignore
+import type { AiSettingsGetPluginAgent200Response } from '../../models';
+// @ts-ignore
+import type { AiSettingsSetDocumentAgent200Response } from '../../models';
+// @ts-ignore
 import type { AiSettingsWrapper } from '../../models';
 // @ts-ignore
 import type { AiToolPermissionModeWrapper } from '../../models';
@@ -52,6 +58,84 @@ export const SettingsApiAxiosParamCreator = function (configuration?: Configurat
         aiSettingsGet: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
 
             const localVarPath = `/api/2.0/ai/config`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication cookieAuth required
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns the portal\'s document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat\'s own model), `reasoning` (`default` for the model\'s own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent\'s own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task\'s results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+         * @summary Get the document agent settings
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         * REST API Reference for aiSettingsGetDocumentAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/
+         */
+        aiSettingsGetDocumentAgent: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+
+            const localVarPath = `/api/2.0/ai/document-agent/settings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication cookieAuth required
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+         * @summary Get the availability of the plugin agent
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         * REST API Reference for aiSettingsGetPluginAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/
+         */
+        aiSettingsGetPluginAgent: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+
+            const localVarPath = `/api/2.0/ai/plugin-agent`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -191,6 +275,51 @@ export const SettingsApiAxiosParamCreator = function (configuration?: Configurat
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Replaces the portal\'s document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent\'s ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+         * @summary Set the document agent settings
+         * @param {{ [key: string]: any | null; }} aiSettingsSetDocumentAgentRequest The portal\'s document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         * REST API Reference for aiSettingsSetDocumentAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/
+         */
+        aiSettingsSetDocumentAgent: async (aiSettingsSetDocumentAgentRequest: { [key: string]: any | null; }, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'aiSettingsSetDocumentAgentRequest' is not null or undefined
+            assertParamExists('aiSettingsSetDocumentAgent', 'aiSettingsSetDocumentAgentRequest', aiSettingsSetDocumentAgentRequest)
+
+            const localVarPath = `/api/2.0/ai/document-agent/settings`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication cookieAuth required
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(aiSettingsSetDocumentAgentRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -357,6 +486,34 @@ export const SettingsApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Returns the portal\'s document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat\'s own model), `reasoning` (`default` for the model\'s own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent\'s own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task\'s results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+         * @summary Get the document agent settings
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         * REST API Reference for aiSettingsGetDocumentAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/
+         */
+        async aiSettingsGetDocumentAgent(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSettingsGetDocumentAgent200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.aiSettingsGetDocumentAgent(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SettingsApi.aiSettingsGetDocumentAgent']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+         * @summary Get the availability of the plugin agent
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         * REST API Reference for aiSettingsGetPluginAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/
+         */
+        async aiSettingsGetPluginAgent(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSettingsGetPluginAgent200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.aiSettingsGetPluginAgent(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SettingsApi.aiSettingsGetPluginAgent']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Returns the calling user\'s tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service\'s `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), inside the service\'s `response` envelope, proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
          * @summary Get the tool permission mode
          * @param {*} [options] Override http request option.
@@ -396,6 +553,21 @@ export const SettingsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.aiSettingsGetVectorization(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['SettingsApi.aiSettingsGetVectorization']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Replaces the portal\'s document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent\'s ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+         * @summary Set the document agent settings
+         * @param {{ [key: string]: any | null; }} aiSettingsSetDocumentAgentRequest The portal\'s document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         * REST API Reference for aiSettingsSetDocumentAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/
+         */
+        async aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest: { [key: string]: any | null; }, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AiSettingsSetDocumentAgent200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.aiSettingsSetDocumentAgent(aiSettingsSetDocumentAgentRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SettingsApi.aiSettingsSetDocumentAgent']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -465,6 +637,28 @@ export const SettingsApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.aiSettingsGet(options).then((request) => request(axios, basePath));
         },
         /**
+         * Returns the portal\'s document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat\'s own model), `reasoning` (`default` for the model\'s own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent\'s own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task\'s results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+         * @summary Get the document agent settings
+         * @param {*} [options] Override http request option.
+         * REST API Reference for aiSettingsGetDocumentAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-document-agent/
+         * @throws {RequiredError}
+         */
+        aiSettingsGetDocumentAgent(options?: RawAxiosRequestConfig): AxiosPromise<AiSettingsGetDocumentAgent200Response> {
+            return localVarFp.aiSettingsGetDocumentAgent(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+         * @summary Get the availability of the plugin agent
+         * @param {*} [options] Override http request option.
+         * REST API Reference for aiSettingsGetPluginAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-get-plugin-agent/
+         * @throws {RequiredError}
+         */
+        aiSettingsGetPluginAgent(options?: RawAxiosRequestConfig): AxiosPromise<AiSettingsGetPluginAgent200Response> {
+            return localVarFp.aiSettingsGetPluginAgent(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Returns the calling user\'s tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service\'s `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), inside the service\'s `response` envelope, proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
          * @summary Get the tool permission mode
          * @param {*} [options] Override http request option.
@@ -496,6 +690,18 @@ export const SettingsApiFactory = function (configuration?: Configuration, baseP
          */
         aiSettingsGetVectorization(options?: RawAxiosRequestConfig): AxiosPromise<AiVectorizationSettingsWrapper> {
             return localVarFp.aiSettingsGetVectorization(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Replaces the portal\'s document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent\'s ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+         * @summary Set the document agent settings
+         * @param {SettingsApiAiSettingsSetDocumentAgentRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * REST API Reference for aiSettingsSetDocumentAgent operation
+         * @see https://api.onlyoffice.com/docspace/api-backend/usage-api/ai-settings-set-document-agent/
+         * @throws {RequiredError}
+         */
+        aiSettingsSetDocumentAgent(requestParameters: SettingsApiAiSettingsSetDocumentAgentRequest, options?: RawAxiosRequestConfig): AxiosPromise<AiSettingsSetDocumentAgent200Response> {
+            return localVarFp.aiSettingsSetDocumentAgent(requestParameters.aiSettingsSetDocumentAgentRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * Stores the calling user\'s tool permission mode and returns the stored result. The body (`{ mode }`) is proxied unchanged to the DocSpace AI service, which rejects a value outside its `ToolPermissionMode` enum with 400; the answer is the stored mode inside the service\'s `response` envelope. The mode applies to every chat of the user in the portal.
@@ -535,6 +741,20 @@ export const SettingsApiFactory = function (configuration?: Configuration, baseP
         },
     };
 };
+
+/**
+ * Request parameters for aiSettingsSetDocumentAgent operation in SettingsApi.
+ * @export
+ * @interface SettingsApiAiSettingsSetDocumentAgentRequest
+ */
+export interface SettingsApiAiSettingsSetDocumentAgentRequest {
+    /**
+     * The portal\'s document agent settings, every field required. Read the current one with `GET api/2.0/ai/document-agent/settings` and send it back changed.
+     * @type {{ [key: string]: any | null; }}
+     * @memberof SettingsApiAiSettingsSetDocumentAgent
+     */
+    readonly aiSettingsSetDocumentAgentRequest: { [key: string]: any | null; }
+}
 
 /**
  * Request parameters for aiSettingsSetToolMode operation in SettingsApi.
@@ -597,6 +817,28 @@ export class SettingsApi extends BaseAPI {
     }
 
     /**
+     * Returns the portal\'s document agent settings, as the Document Agent tab of the portal settings shows them: `enabled` (whether the `document_agent` tool is offered to the chat), `profileId` (the model profile its tasks run on, null for the chat\'s own model), `reasoning` (`default` for the model\'s own default, else `off`, `low`, `medium`, `high`, `max`), `maxToolCalls` and `maxFileBytes` (the limits of one task, at most the agent\'s own ceilings of 150 and 32 MiB), `taskLog` (whether every task leaves its full log as a file) and `taskLogFolderId` (where the logs go, null for next to the task\'s results). The settings are kept by the DocSpace AI service and proxied from it; a portal that never saved any gets the defaults, and a profile or a log folder that no longer exists comes back as null. Any member of the portal may read them, a guest may not.
+     * @summary Get the document agent settings
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SettingsApi
+     */
+    public aiSettingsGetDocumentAgent(options?: RawAxiosRequestConfig) {
+        return SettingsApiFp(this.configuration).aiSettingsGetDocumentAgent(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Reports whether the calling user can have a plugin of the portal built in the chat: `available` is true when the installation configures a plugin agent with its plugin skill and the caller is the portal owner or a DocSpace admin, the same condition under which the chat offers the model its `plugin_agent` and `install_plugin` tools. No reason is given for a false: an installation without a plugin agent and a caller who may not use one answer alike. A client reads it before it offers to build a plugin.
+     * @summary Get the availability of the plugin agent
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SettingsApi
+     */
+    public aiSettingsGetPluginAgent(options?: RawAxiosRequestConfig) {
+        return SettingsApiFp(this.configuration).aiSettingsGetPluginAgent(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
      * Returns the calling user\'s tool permission mode as the DocSpace AI service spells it - `{ mode }` with the service\'s `ToolPermissionMode` enum (`Ask`, `Auto`, `Allow`), inside the service\'s `response` envelope, proxied unchanged. The chat reads the same value in its own spelling through `GET api/2.0/ai/preferences/get-tool-permission-mode`. This is a read-only operation.
      * @summary Get the tool permission mode
      * @param {*} [options] Override http request option.
@@ -627,6 +869,18 @@ export class SettingsApi extends BaseAPI {
      */
     public aiSettingsGetVectorization(options?: RawAxiosRequestConfig) {
         return SettingsApiFp(this.configuration).aiSettingsGetVectorization(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Replaces the portal\'s document agent settings and returns the stored result. The whole object is required, every field as `GET api/2.0/ai/document-agent/settings` returns it; a limit above the agent\'s ceiling, an unknown reasoning level or a missing field is rejected rather than coerced. The DocSpace AI service stores them and checks the rest: the profile has to exist, and the log folder has to be a portal folder (not a third-party one, not in the trash) the caller may create files in. Only a portal administrator may write.
+     * @summary Set the document agent settings
+     * @param {AISettingsApiAiSettingsSetDocumentAgentRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof SettingsApi
+     */
+    public aiSettingsSetDocumentAgent(requestParameters: SettingsApiAiSettingsSetDocumentAgentRequest, options?: RawAxiosRequestConfig) {
+        return SettingsApiFp(this.configuration).aiSettingsSetDocumentAgent(requestParameters.aiSettingsSetDocumentAgentRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

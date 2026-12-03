@@ -1,18 +1,18 @@
-# AiOpenaiChatCompletions403Response
+# AiOpenaiChatCompletions400Response
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**error** | [**AiOpenaiChatCompletions403ResponseError**](AiOpenaiChatCompletions403ResponseError.md) |  | [default to undefined]
+**error** | [**AiOpenaiChatCompletions400ResponseError**](AiOpenaiChatCompletions400ResponseError.md) |  | [default to undefined]
 
 ## Example
 
 ```typescript
-import { AiOpenaiChatCompletions403Response } from '@onlyoffice/docspace-api-sdk';
+import { AiOpenaiChatCompletions400Response } from '@onlyoffice/docspace-api-sdk';
 
-const instance: AiOpenaiChatCompletions403Response = {
+const instance: AiOpenaiChatCompletions400Response = {
     error,
 };
 ```

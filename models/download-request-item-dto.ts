@@ -28,7 +28,7 @@ import type { DownloadRequestItemDtoKey } from './download-request-item-dto-key'
 export interface DownloadRequestItemDto {
     'key': DownloadRequestItemDtoKey;
     /**
-     * The format the file is converted to before it is packed, as a file extension without a leading dot.
+     * The format the file is converted to before it is packed, as a file extension of Latin letters and digits,  such as `pdf`; a leading dot is allowed.
      */
     'value': string | null;
     /**

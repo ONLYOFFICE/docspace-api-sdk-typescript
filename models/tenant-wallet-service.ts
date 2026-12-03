@@ -20,10 +20,11 @@
 
 
 /**
- * [-18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage]
+ * [-19 - AdminYear, -18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage]
  */
 
 export const TenantWalletService = {
+    AdminYear: -19,
     AISearch: -18,
     DocsCloudDevPack: -16,
     DocsCloud: -15,

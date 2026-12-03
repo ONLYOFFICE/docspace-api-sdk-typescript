@@ -18,6 +18,9 @@
  *
  */
 
+// May contain unused imports in some cases
+// @ts-ignore
+import type { OperationSourceDto } from './operation-source-dto';
 
 /**
  * What one wallet service was consumed and cost over the requested period, added up rather than listed.
@@ -63,5 +66,9 @@ export interface CustomerServiceUsageDto {
      * Whether the total is AI consumption paid with the portal\'s own provider keys rather than from the wallet. It  is `false` on a total into which that consumption was merged, which mixes the two.
      */
     'byok'?: boolean;
+    /**
+     * Which sub-accounts of the portal `totalAmount` was taken from, and how much fell on each - the consumption may  be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a total the  accounting service reported without the split, or on a total merged from several when one of them had none.
+     */
+    'sources'?: Array<OperationSourceDto> | null;
 }
 

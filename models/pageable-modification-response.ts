@@ -31,6 +31,6 @@ export interface PageableModificationResponse {
     /**
      * The cursor to send back as last_modified_on to ask for the next page. It is null when the page is empty.
      */
-    'last_modified_on'?: string;
+    'last_modified_on'?: string | null;
 }
 

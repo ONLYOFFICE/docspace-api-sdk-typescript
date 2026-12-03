@@ -51,14 +51,14 @@ const { status, data } = await apiInstance.aiMetaFill(
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | Whether it was a dry run, the entry\'s metadata, the values written or proposed, the fields left empty with the reason for each, and the documents the values were read from. |  -  |
-|**400** | `kind` is not `file` (folders and rooms are not accepted for now), `id` is not an integer id, `prompt` is not a string, or `overwrite` / `dryRun` is not a boolean. |  -  |
+|**400** | `kind` is not `file` (folders and rooms are not accepted for now), `id` is not a positive integer id of at most 2147483647 (a number or a string of digits), `prompt` is not a string, or `overwrite` / `dryRun` is not a boolean. A body that is not valid JSON is refused with 400 as well. |  -  |
 |**401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 |**402** | The model provider refused the request for lack of credit; `code` and `providerMessage` carry its own words. |  -  |
 |**403** | The caller cannot read the entry, or cannot edit it when the values are written. |  -  |
@@ -117,14 +117,14 @@ const { status, data } = await apiInstance.aiMetaGenerate(
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
+ - **Accept**: application/json, text/plain
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | The proposed fields, each with a name and the value found or null, the documents the proposal was read from, and the entries that were left out with the reason for each. |  -  |
-|**400** | `kind` is not `file` (folders and rooms are not accepted for now), `id` is not an integer id, or `prompt` is not a string. |  -  |
+|**400** | `kind` is not `file` (folders and rooms are not accepted for now), `id` is not a positive integer id of at most 2147483647 (a number or a string of digits), or `prompt` is not a string. A body that is not valid JSON is refused with 400 as well. |  -  |
 |**401** | Missing `asc_auth_key` cookie or `Authorization` header. |  -  |
 |**402** | The model provider refused the request for lack of credit; `code` and `providerMessage` carry its own words. |  -  |
 |**403** | The caller cannot open the entry. |  -  |

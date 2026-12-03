@@ -31,5 +31,9 @@ export interface RoomMissingFileKeysDto {
      * The encrypted files that hold no key for this user, anywhere in the room. Never empty: a user who has every key  is not listed at all.
      */
     'fileIds': Array<number> | null;
+    /**
+     * True when `userId` is the id of an external link, not of a user. Its `fileIds` are then the encrypted files the  link opens that hold no wrap for it. The field is absent for a user.
+     */
+    'isLink'?: boolean | null;
 }
 

@@ -64,10 +64,6 @@ export interface ServicePriceDto {
      */
     'servicePrice'?: number;
     /**
-     * The quota the price is set for.
-     */
-    'quota'?: number | null;
-    /**
      * The period the price is effective in.
      */
     'timeBound'?: TimeBoundDto;

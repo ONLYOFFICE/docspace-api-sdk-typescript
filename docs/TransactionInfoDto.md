@@ -6,7 +6,7 @@ Represents information about the transaction applied to an account.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | **string** | The date and time when the credit transaction occurred. | [optional] [default to undefined]
+**date** | [**ApiDateTime**](ApiDateTime.md) | The date and time when the credit transaction occurred. It carries its own offset. | [optional] [default to undefined]
 **currency** | **string** | The three-character ISO 4217 currency symbol. | [optional] [default to undefined]
 **amount** | **number** | The amount in the specified currency. | [optional] [default to undefined]
 

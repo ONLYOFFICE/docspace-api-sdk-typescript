@@ -20,7 +20,7 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AiProfile } from './ai-profile';
+import type { AiDocspaceProfile } from './ai-docspace-profile';
 
 /**
  * The bindings with `expand=profile`: the bound profiles themselves, plus how many profiles the portal has, so a chat can start on this one read.
@@ -29,7 +29,7 @@ export interface AiAssignmentsExpanded {
     /**
      * The bound profiles keyed by action type, as `GET api/2.0/ai/profiles/list` describes them. A binding whose profile no longer exists is left out.
      */
-    'assignments': { [key: string]: AiProfile; };
+    'assignments': { [key: string]: AiDocspaceProfile; };
     /**
      * How many profiles the portal has.
      */

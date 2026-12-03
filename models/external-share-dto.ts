@@ -30,19 +30,19 @@ import type { FileEntryType } from './file-entry-type';
  */
 export interface ExternalShareDto {
     /**
-     * How validating the link went. It is the first field to read: a refused link is reported here with the answer  still arriving as a success. A link that resolved describes both the entry and the link, one that is waiting  for its password describes only the entry, and one that failed outright leaves the rest of the object empty.
+     * How validating the link went. It is the first field to read: a refused link is reported here with the answer  still arriving as a success. A link that resolved describes both the entry and the link, one that is waiting  for its password describes only the entry (for a link of an item in a private room, only to a member of the  room), and one that failed outright leaves the rest of the object empty.
      */
     'status': ExternalShareStatus;
     /**
-     * The identifier of the room, folder or file the link points at, always rendered as a string even where the  portal stores it as a number. It is null when the link could not be resolved.
+     * The identifier of the room, folder or file the link points at, always rendered as a string even where the  portal stores it as a number. It is null when the link could not be resolved, and while a link of an item in  a private room waits for its proof, unless the caller is a member of the room.
      */
     'id'?: string | null;
     /**
-     * The title of the entry the link points at, suitable for showing to the visitor before they are let in. It is  null when the link could not be resolved.
+     * The title of the entry the link points at, which the visitor gets before they are let in. It is null when the  link could not be resolved, and while a link of an item in a private room waits for its proof, unless the  caller is a member of the room.
      */
     'title'?: string | null;
     /**
-     * Whether the link points at a folder - a room counts as one - or at a single file. It is null when the link  could not be resolved.
+     * Whether the link points at a folder - a room counts as one - or at a single file. It is null when the link  could not be resolved, and while a link of an item in a private room waits for its proof, unless the caller  is a member of the room.
      */
     'type'?: FileEntryType;
     /**
@@ -50,7 +50,7 @@ export interface ExternalShareDto {
      */
     'tenantId': number;
     /**
-     * The identifier of the entry that was asked about through the request\'s file or folder parameter, echoed back  once it was found under the link\'s target. It is null when nothing was asked about, or when the entry lies  outside what the link opens.
+     * The identifier of the entry that was asked about through the request\'s file or folder parameter, echoed back  once it was found under the link\'s target. It is null when nothing was asked about, when the entry lies  outside what the link opens, and while a link of an item in a private room waits for its proof, unless the  caller is a member of the room.
      */
     'entityId'?: string | null;
     /**
@@ -62,7 +62,7 @@ export interface ExternalShareDto {
      */
     'entityType'?: FileEntryType;
     /**
-     * True when the link opens a whole room rather than one entry inside it. It is null for a link to a file and for  a link that did not resolve.
+     * True when the link opens a whole room rather than one entry inside it. It is null for a link to a file, for a  link that did not resolve, and while a link of an item in a private room waits for its proof, unless the  caller is a member of the room.
      */
     'isRoom'?: boolean | null;
     /**
@@ -81,6 +81,18 @@ export interface ExternalShareDto {
      * Whether the signed-in caller already has rights of their own on the room that holds the entry, as opposed to  reaching it through this link. It is false for an anonymous visitor and for a member who has never been  invited.
      */
     'isRoomMember'?: boolean;
+    /**
+     * True when the link belongs to an item of a private room. Such a link opens only against a proof sent to  `POST api/2.0/files/share/{key}/password`, never against an ordinary password. The field is absent for other  links.
+     */
+    'isPrivate'?: boolean | null;
+    /**
+     * For a link of an item of a private room: true when the visitor has to type a password to derive the proof,  false when the address alone gives it. The field is absent for other links.
+     */
+    'passwordRequired'?: boolean | null;
+    /**
+     * The private key of the link, sealed under the link\'s secret, as the creator\'s browser stored it. It is present  only in the answer to the request whose proof opened the link; the server cannot open it.
+     */
+    'linkPrivateKeyEnc'?: string | null;
 }
 
 

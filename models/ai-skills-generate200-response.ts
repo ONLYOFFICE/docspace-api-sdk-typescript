@@ -21,6 +21,10 @@
 
 export interface AiSkillsGenerate200Response {
     /**
+     * The skill\'s title: the one given, or the one the model chose.
+     */
+    'title': string;
+    /**
      * The skill\'s name as written in the frontmatter; the file is saved as `<name>.md`.
      */
     'name': string;

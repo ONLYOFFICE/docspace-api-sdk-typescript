@@ -1,8 +1,10 @@
 # TenantWalletService
 
-[-18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage]
+[-19 - AdminYear, -18 - AISearch, -16 - DocsCloudDevPack, -15 - DocsCloud, -14 - Admin, -13 - AITools, -12 - Backup, -11 - Storage]
 
 ## Enum
+
+* `AdminYear` (value: `-19`)
 
 * `AISearch` (value: `-18`)
 

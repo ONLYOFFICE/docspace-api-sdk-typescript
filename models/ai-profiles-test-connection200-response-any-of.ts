@@ -20,6 +20,13 @@
 
 
 export interface AiProfilesTestConnection200ResponseAnyOf {
+    /**
+     * The field of the profile the provider refused, when the engine can tell.
+     */
+    'field'?: string;
+    /**
+     * Why the test failed.
+     */
     'message'?: string;
 }
 

@@ -54,5 +54,9 @@ export interface AiMCPItem {
      * The MCP tool annotations as the server declared them in `tools/list`; never sent to the model. Under the `auto` tool permission mode a tool that cannot destroy anything runs without approval - one annotated `readOnlyHint: true`, or one with an explicit `destructiveHint: false`; a destructive tool, and one with no annotations (the protocol\'s default is destructive), keeps asking.
      */
     'annotations'?: AiToolAnnotations;
+    /**
+     * Hold the model\'s arguments to `inputSchema` (`strict` of OpenAI and Anthropic tools). Set by the chat action for a closed schema on a profile whose provider takes it.
+     */
+    'strict'?: boolean;
 }
 

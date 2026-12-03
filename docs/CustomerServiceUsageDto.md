@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **price** | **number** | What one unit of the service costs today, not what it cost during the period. It is `0` when the service  is no longer on the installation\'s price list. | [optional] [default to undefined]
 **subscription** | **boolean** | Whether the service is billed as a standing subscription rather than per unit consumed. It is derived  from today\'s price list, so it describes the service as it is sold now. | [optional] [default to undefined]
 **byok** | **boolean** | Whether the total is AI consumption paid with the portal\'s own provider keys rather than from the wallet. It  is `false` on a total into which that consumption was merged, which mixes the two. | [optional] [default to undefined]
+**sources** | [**Array&lt;OperationSourceDto&gt;**](OperationSourceDto.md) | Which sub-accounts of the portal `totalAmount` was taken from, and how much fell on each - the consumption may  be paid partly from the bonuses and partly from the money paid into the wallet. It is `null` on a total the  accounting service reported without the split, or on a total merged from several when one of them had none. | [optional] [default to undefined]
 
 ## Example
 
@@ -33,6 +34,7 @@ const instance: CustomerServiceUsageDto = {
     price,
     subscription,
     byok,
+    sources,
 };
 ```
 

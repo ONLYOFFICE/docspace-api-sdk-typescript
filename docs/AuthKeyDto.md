@@ -11,8 +11,9 @@ Name | Type | Description | Notes
 **title** | **string** | The authorization key title. | [optional] [default to undefined]
 **type** | **string** | The field type: text, password, select, toggle. | [optional] [default to undefined]
 **_options** | **Array&lt;string&gt;** | The list of options for select type fields. | [optional] [default to undefined]
-**dependsOn** | **string** | The name of another key this field depends on for visibility. | [optional] [default to undefined]
-**dependsOnValue** | **string** | The value of the `dependsOn` key that makes this field visible. | [optional] [default to undefined]
+**dependsOn** | **string** | The name of another key of the same form this field depends on for visibility; null when the field is always shown. | [optional] [default to undefined]
+**dependsOnValue** | **string** | The first of `dependsOnValues`, kept for clients that read a single value; null when the field is always shown. | [optional] [default to undefined]
+**dependsOnValues** | **Array&lt;string&gt;** | Every value of the `dependsOn` key that makes this field visible; null when the field is always shown. Read this  list rather than `dependsOnValue`, which holds only its first value. | [optional] [default to undefined]
 
 ## Example
 
@@ -27,6 +28,7 @@ const instance: AuthKeyDto = {
     _options,
     dependsOn,
     dependsOnValue,
+    dependsOnValues,
 };
 ```
 

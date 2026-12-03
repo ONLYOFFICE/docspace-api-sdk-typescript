@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **capabilities** | **number** | Bitmask of capabilities supported by the selected model. | [optional] [default to undefined]
 **canUseTool** | **boolean** | Result of the live tool-capability probe performed at create time and on changes to `modelId` / `providerType` / `baseUrl`. `undefined` means the probe has never run for this profile (legacy record). | [optional] [default to undefined]
 **useResponsesApi** | **boolean** | Result of the live Responses-API probe (parallel to `canUseTool`). `true` means the model speaks `/v1/responses` and the OpenAI provider must route through `client.responses.create` — required for gpt-5+ reasoning models that reject `reasoning_effort` together with `tools` on `/v1/chat/completions`. Probed at create time and whenever `modelId` / `providerType` / `baseUrl` change. `undefined` means the probe never ran (legacy record) — readers treat that as `false`. | [optional] [default to undefined]
+**strictTools** | **boolean** | Whether the provider took a tool sent with `strict: true` in the profile probe. Then tools with a closed schema go out strict. `undefined` (never probed) means no strict. | [optional] [default to undefined]
 **isCloudProvider** | **boolean** | Whether this profile uses a cloud-hosted provider (e.g. ONLYOFFICE DocSpace). | [optional] [default to undefined]
 **useProxy** | **boolean** | Whether the chat client sends this profile\'s provider requests through the portal\'s proxy instead of directly. Has no effect when no proxy is configured. | [optional] [default to undefined]
 **createdAt** | **number** | Creation timestamp (ms since epoch). Used to sort the AI models list newest-first. | [optional] [default to undefined]
@@ -44,6 +45,7 @@ const instance: AiProfile = {
     capabilities,
     canUseTool,
     useResponsesApi,
+    strictTools,
     isCloudProvider,
     useProxy,
     createdAt,

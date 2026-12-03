@@ -6,7 +6,7 @@ The bindings with `expand=profile`: the bound profiles themselves, plus how many
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**assignments** | [**{ [key: string]: AiProfile; }**](AiProfile.md) | The bound profiles keyed by action type, as `GET api/2.0/ai/profiles/list` describes them. A binding whose profile no longer exists is left out. | [default to undefined]
+**assignments** | [**{ [key: string]: AiDocspaceProfile; }**](AiDocspaceProfile.md) | The bound profiles keyed by action type, as `GET api/2.0/ai/profiles/list` describes them. A binding whose profile no longer exists is left out. | [default to undefined]
 **profilesTotal** | **number** | How many profiles the portal has. | [default to undefined]
 **chatProfilesTotal** | **number** | How many of those profiles can chat; a profile without declared capabilities counts as one that can. | [default to undefined]
 

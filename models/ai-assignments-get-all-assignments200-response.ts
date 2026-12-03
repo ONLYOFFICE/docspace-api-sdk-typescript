@@ -23,7 +23,7 @@
 import type { AiAssignmentsExpanded } from './ai-assignments-expanded';
 // May contain unused imports in some cases
 // @ts-ignore
-import type { AiProfile } from './ai-profile';
+import type { AiDocspaceProfile } from './ai-docspace-profile';
 
 /**
  * @type AiAssignmentsGetAllAssignments200Response

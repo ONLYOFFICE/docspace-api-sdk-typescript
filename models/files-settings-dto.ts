@@ -23,6 +23,9 @@
 import type { AutoCleanUpDataDto } from './auto-clean-up-data-dto';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { DeepLinkHandlingMode } from './deep-link-handling-mode';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { FilesSettingsDtoInternalFormats } from './files-settings-dto-internal-formats';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -174,6 +177,10 @@ export interface FilesSettingsDto {
      */
     'externalShare'?: boolean;
     /**
+     * Whether external links of items in private rooms may be created and opened in this portal. Set portal-wide by a  DocSpace admin, separately from `externalShare`; while it is false, the links stored before stay and open nothing.
+     */
+    'privateRoomLinks'?: boolean;
+    /**
      * Whether the share-to-network buttons are offered next to an external link. It is reported as false whenever  external sharing itself is off.
      */
     'externalShareSocialMedia'?: boolean;
@@ -193,6 +200,10 @@ export interface FilesSettingsDto {
      * Specifies whether to display the quick action buttons.
      */
     'showQuickActions'?: boolean;
+    /**
+     * How the caller chose to open documents in a mobile browser: ask each time, stay in the browser, or open the  mobile app. `ProvideChoice` for an account that never chose and for an external-link visitor without a session.  The value is the caller\'s own, whatever the portal mode of `GET api/2.0/settings/deeplink`; the app applies it  only while that mode is `ProvideChoice`.
+     */
+    'deepLinkHandlingMode'?: DeepLinkHandlingMode;
     /**
      * Whether the caller is told about the result of a conversion. There is no operation in this document that  writes it.
      */

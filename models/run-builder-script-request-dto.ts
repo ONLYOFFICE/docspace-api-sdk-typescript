@@ -38,7 +38,7 @@ export interface RunBuilderScriptRequestDto {
      */
     'folderId'?: number | null;
     /**
-     * Destinations of the produced files, keyed by the name the script saves each one under - the second argument of  `builder.SaveFile(docx, result.docx)`.
+     * Destinations of the produced files, keyed by the name the script saves each one under - the second argument of  `builder.SaveFile(docx, result.docx)`, written as a literal.
      */
     'outputs'?: { [key: string]: RunBuilderScriptOutputRequest; };
     'argument'?: RunBuilderScriptRequestDtoArgument;

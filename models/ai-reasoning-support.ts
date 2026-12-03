@@ -39,7 +39,7 @@ export interface AiReasoningSupport {
      */
     'depths': Array<AiReasoningDepth>;
     /**
-     * The depth the model runs at when nothing asks for one — what a stored `off` means on a model that cannot be switched off. Known only where a catalogue reports it (OpenRouter\'s `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed.
+     * The depth the model runs at when nothing asks for one — where a newly chosen model starts. Known only where a catalogue reports it (OpenRouter\'s `default_effort`); otherwise `DEFAULT_REASONING_LEVEL` clamped to `depths` is assumed.
      */
     'defaultDepth'?: AiReasoningDepth;
 }

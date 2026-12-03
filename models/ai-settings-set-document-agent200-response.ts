@@ -19,24 +19,24 @@
  */
 
 
-export interface AiOpenaiChatCompletions403ResponseError {
+export interface AiSettingsSetDocumentAgent200Response {
     [key: string]: any;
 
     /**
-     * Human-readable description of the failure.
+     * The document agent settings of the portal.
      */
-    'message': string;
+    'response': { [key: string]: any; };
     /**
-     * OpenAI error class, for example `invalid_request_error`.
+     * Envelope field from the internal service.
      */
-    'type': string;
+    'count': number;
     /**
-     * Machine-readable code, when the provider supplies one.
+     * Envelope status flag from the internal service.
      */
-    'code'?: string | null;
+    'status': number;
     /**
-     * The request parameter at fault, when the failure names one.
+     * HTTP status the internal service answered with.
      */
-    'param'?: string | null;
+    'statusCode': number;
 }
 

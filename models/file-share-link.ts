@@ -23,6 +23,9 @@
 import type { ApiDateTime } from './api-date-time';
 // May contain unused imports in some cases
 // @ts-ignore
+import type { LinkSecretWrapDto } from './link-secret-wrap-dto';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { LinkType } from './link-type';
 
 /**
@@ -53,6 +56,22 @@ export interface FileShareLink {
      * The password a visitor has to send before the link resolves, readable only by those who may manage the link.  Empty when the link asks for none.
      */
     'password'?: string | null;
+    /**
+     * For an external link of an item in a private room, whether its visitor has to type a password. Such a link  never has `password`: the password stays in the browser of whoever set it. Null on every other link.
+     */
+    'passwordRequired'?: boolean | null;
+    /**
+     * For an external link of an item in a private room, the public X25519 key of the link as base64 of 32 bytes: the  key that file keys are wrapped for when they are issued to the link. Null on every other link.
+     */
+    'linkPublicKey'?: string | null;
+    /**
+     * For an external link of an item in a private room: the link\'s secret wrapped for the caller, who manages the  room\'s links. Null when no manager has wrapped it for the caller yet, and on every other link.
+     */
+    'linkSecretWrap'?: LinkSecretWrapDto;
+    /**
+     * For an external link of an item in a private room: the room owner and room managers the link\'s secret is not  wrapped for, ordered by id; a manager who has the address can wrap it for them. Empty when every one has a wrap,  null on every other link.
+     */
+    'managersWithoutLinkSecretWrap'?: Array<string> | null;
     /**
      * Whether visitors coming through this link may only read the entry in the editor and not download or print it.
      */
