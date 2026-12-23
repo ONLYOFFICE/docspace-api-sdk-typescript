@@ -26,7 +26,7 @@ import type { AiSkillDto } from './ai-skill-dto';
 import type { LogoDto } from './logo-dto';
 
 /**
- * An Instructions room with its skills.
+ * A skill set with its skills.
  */
 export interface AiSkillsRoomDto {
     /**

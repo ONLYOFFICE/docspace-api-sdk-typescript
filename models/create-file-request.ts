@@ -36,7 +36,11 @@ export interface CreateFileRequest {
      */
     'enableExternalExt'?: boolean;
     /**
-     * A template of the template gallery of the installation to copy, named by the identifier the gallery reports for  it; 0 means none.
+     * The absolute address of a template file of the template gallery of the installation. It comes from the  gallery\'s catalog, which names it when a template is picked there.
+     */
+    'formUrl'?: string | null;
+    /**
+     * Not used: the id of a template of the template gallery, which older versions took. A value other than 0  returns 400; send the address of the template file in `formUrl` instead.
      */
     'formId'?: number;
 }

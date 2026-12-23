@@ -20,6 +20,9 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
+import type { AiSummaryDto } from './ai-summary-dto';
+// May contain unused imports in some cases
+// @ts-ignore
 import type { ApiDateTime } from './api-date-time';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -60,6 +63,9 @@ import type { RoomDataLifetimeDto } from './room-data-lifetime-dto';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { RoomType } from './room-type';
+// May contain unused imports in some cases
+// @ts-ignore
+import type { VectorizationStatus } from './vectorization-status';
 // May contain unused imports in some cases
 // @ts-ignore
 import type { WatermarkDto } from './watermark-dto';
@@ -239,6 +245,18 @@ export type FolderDto = FileEntryDto &  {
      * @memberof FolderDto
      */
     'linkedProjectsCount'?: number | null;
+    /**
+     * How far the indexing of a Knowledge room\'s files for AI search has got, taken over all of them: `Failed` when  the indexing of any file failed, otherwise `InProgress` while any file is still being indexed, otherwise  `Completed`. It is the `vectorizationStatus` of the files in the room as `GET api/2.0/files/{folderId}`  returns them, so a file whose indexing stopped without an answer counts as `InProgress`. Null for a Knowledge  room that holds no file queued for indexing, for every other room type and for a folder that is not a room.
+     * @type {VectorizationStatus}
+     * @memberof FolderDto
+     */
+    'vectorizationStatus'?: VectorizationStatus;
+    /**
+     * The chat model and the linked Instructions and Knowledge rooms of an AI project. Filled in for an AI project  only: null for every other room type and for a folder that is not a room.
+     * @type {AiSummaryDto}
+     * @memberof FolderDto
+     */
+    'aiSummary'?: AiSummaryDto;
 };
 
 

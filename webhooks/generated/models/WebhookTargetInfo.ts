@@ -32,7 +32,7 @@ export interface WebhookTargetInfo {
      */
     id?: WebhookTargetId;
     /**
-     * The prefix of the trigger the delivery is for: user, group, file, folder, room, form or agent today. Deliberately not an enum: every new trigger family adds a value, and a receiver built against an older contract must keep parsing it.
+     * The prefix of the trigger the delivery is for: user, group, file, folder, room, form, agent, skillSet or knowledgeBase today. Deliberately not an enum: every new trigger family adds a value, and a receiver built against an older contract must keep parsing it.
      */
     type?: string;
 }

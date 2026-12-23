@@ -49,11 +49,11 @@ export interface CustomerOperationsReportRequestDto {
      */
     'participantName'?: string | null;
     /**
-     * Whether movements that add money to the wallet - top-ups, refunds and corrections in the portal\'s favour -  are kept. Both directions are reported when neither this nor `debit` is given.
+     * Whether movements that add money to the wallet - top-ups, bonus credits and corrections in the portal\'s  favour - are kept. Both directions are reported when neither this nor `debit` is given.
      */
     'credit'?: boolean | null;
     /**
-     * Whether movements that take money out of the wallet - the charges of the wallet services - are kept. Both  directions are reported when neither this nor `credit` is given.
+     * Whether movements that take money out of the wallet - the charges of the wallet services, expired bonuses and  refunds of wallet money to the customer - are kept. Both directions are reported when neither this nor  `credit` is given.
      */
     'debit'?: boolean | null;
     /**

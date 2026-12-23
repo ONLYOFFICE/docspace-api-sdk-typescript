@@ -23,19 +23,19 @@
 import type { LogoDto } from './logo-dto';
 
 /**
- * An AI project that uses a Knowledge or an Instructions room as a source.
+ * An AI agent that uses a knowledge base or a skill set as a source.
  */
 export interface AiRoomProjectDto {
     /**
-     * ID of the project, the `id` that the AI project calls take, such as `GET api/2.0/files/rooms/{id}/sources`.
+     * ID of the agent, the `id` that the AI agent calls take, such as `GET api/2.0/files/rooms/{id}/sources`.
      */
     'id': number;
     /**
-     * Project title.
+     * Agent title.
      */
     'title': string | null;
     /**
-     * The addresses of the project logo in four sizes, together with the colour and the built-in cover that are  drawn when no logo was uploaded. A project without a logo answers with four empty addresses rather than with  null.
+     * The addresses of the agent logo in four sizes, together with the colour and the built-in cover that are  drawn when no logo was uploaded. An agent without a logo answers with four empty addresses rather than with  null.
      */
     'logo'?: LogoDto;
 }

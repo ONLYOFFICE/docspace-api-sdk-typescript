@@ -70,6 +70,14 @@ export interface TriggerPayloadMap {
     'agent.created': RoomPayload;
     'agent.updated': RoomPayload;
     'agent.deleted': RoomPayload;
+    'skillSet.created': RoomPayload;
+    'skillSet.updated': RoomPayload;
+    'skillSet.deleted': RoomPayload;
+    'skillSet.copied': RoomPayload;
+    'knowledgeBase.created': RoomPayload;
+    'knowledgeBase.updated': RoomPayload;
+    'knowledgeBase.deleted': RoomPayload;
+    'knowledgeBase.copied': RoomPayload;
     '*': unknown;
 }
 
@@ -119,6 +127,14 @@ export const PAYLOAD_DESERIALIZERS: {
     'agent.created': RoomPayloadFromJSON,
     'agent.updated': RoomPayloadFromJSON,
     'agent.deleted': RoomPayloadFromJSON,
+    'skillSet.created': RoomPayloadFromJSON,
+    'skillSet.updated': RoomPayloadFromJSON,
+    'skillSet.deleted': RoomPayloadFromJSON,
+    'skillSet.copied': RoomPayloadFromJSON,
+    'knowledgeBase.created': RoomPayloadFromJSON,
+    'knowledgeBase.updated': RoomPayloadFromJSON,
+    'knowledgeBase.deleted': RoomPayloadFromJSON,
+    'knowledgeBase.copied': RoomPayloadFromJSON,
     '*': identity,
 };
 
@@ -163,6 +179,14 @@ export const PAYLOAD_MODEL_NAMES: { [K in WebhookTriggerName]: string | null } =
     'agent.created': 'RoomPayload',
     'agent.updated': 'RoomPayload',
     'agent.deleted': 'RoomPayload',
+    'skillSet.created': 'RoomPayload',
+    'skillSet.updated': 'RoomPayload',
+    'skillSet.deleted': 'RoomPayload',
+    'skillSet.copied': 'RoomPayload',
+    'knowledgeBase.created': 'RoomPayload',
+    'knowledgeBase.updated': 'RoomPayload',
+    'knowledgeBase.deleted': 'RoomPayload',
+    'knowledgeBase.copied': 'RoomPayload',
     '*': null,
 };
 
@@ -217,6 +241,14 @@ export interface TriggerDeliveryMap {
     'agent.created': RoomDelivery;
     'agent.updated': RoomDelivery;
     'agent.deleted': RoomDelivery;
+    'skillSet.created': RoomDelivery;
+    'skillSet.updated': RoomDelivery;
+    'skillSet.deleted': RoomDelivery;
+    'skillSet.copied': RoomDelivery;
+    'knowledgeBase.created': RoomDelivery;
+    'knowledgeBase.updated': RoomDelivery;
+    'knowledgeBase.deleted': RoomDelivery;
+    'knowledgeBase.copied': RoomDelivery;
 }
 
 /** Triggers whose body has a delivery model of its own. */
@@ -262,6 +294,14 @@ export const DELIVERY_DESERIALIZERS: {
     'agent.created': RoomDeliveryFromJSON,
     'agent.updated': RoomDeliveryFromJSON,
     'agent.deleted': RoomDeliveryFromJSON,
+    'skillSet.created': RoomDeliveryFromJSON,
+    'skillSet.updated': RoomDeliveryFromJSON,
+    'skillSet.deleted': RoomDeliveryFromJSON,
+    'skillSet.copied': RoomDeliveryFromJSON,
+    'knowledgeBase.created': RoomDeliveryFromJSON,
+    'knowledgeBase.updated': RoomDeliveryFromJSON,
+    'knowledgeBase.deleted': RoomDeliveryFromJSON,
+    'knowledgeBase.copied': RoomDeliveryFromJSON,
 };
 
 /**
@@ -305,6 +345,14 @@ export const DELIVERY_MODEL_NAMES: { [K in WebhookTriggerName]: string | null } 
     'agent.created': 'RoomDelivery',
     'agent.updated': 'RoomDelivery',
     'agent.deleted': 'RoomDelivery',
+    'skillSet.created': 'RoomDelivery',
+    'skillSet.updated': 'RoomDelivery',
+    'skillSet.deleted': 'RoomDelivery',
+    'skillSet.copied': 'RoomDelivery',
+    'knowledgeBase.created': 'RoomDelivery',
+    'knowledgeBase.updated': 'RoomDelivery',
+    'knowledgeBase.deleted': 'RoomDelivery',
+    'knowledgeBase.copied': 'RoomDelivery',
     '*': null,
 };
 

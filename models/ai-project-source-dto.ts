@@ -23,7 +23,7 @@
 import type { LogoDto } from './logo-dto';
 
 /**
- * A room linked to an AI project as its source.
+ * A room linked to an AI agent as its source.
  */
 export interface AiProjectSourceDto {
     /**

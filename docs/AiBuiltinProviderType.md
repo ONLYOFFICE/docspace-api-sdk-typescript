@@ -34,6 +34,8 @@ The built-in AI provider types. `external` has no transport of its own: the requ
 
 * `Gpt4all` (value: `'gpt4all'`)
 
+* `Perplexity` (value: `'perplexity'`)
+
 * `Onlyoffice` (value: `'onlyoffice'`)
 
 * `External` (value: `'external'`)

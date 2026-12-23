@@ -20,7 +20,7 @@
 
 
 /**
- * A skill of an Instructions room: a Markdown file in the room root with a YAML frontmatter.
+ * A skill of a skill set: a Markdown file in the room root with a YAML frontmatter.
  */
 export interface AiSkillDto {
     /**

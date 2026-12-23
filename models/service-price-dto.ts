@@ -20,9 +20,6 @@
 
 // May contain unused imports in some cases
 // @ts-ignore
-import type { DiscountCategoryDto } from './discount-category-dto';
-// May contain unused imports in some cases
-// @ts-ignore
 import type { PriceStatus } from './price-status';
 // May contain unused imports in some cases
 // @ts-ignore
@@ -75,14 +72,6 @@ export interface ServicePriceDto {
      * The date and time when the price was created.
      */
     'created'?: string;
-    /**
-     * The discount category ID.
-     */
-    'discountCategoryId'?: number | null;
-    /**
-     * The discount category.
-     */
-    'discountCategory'?: DiscountCategoryDto;
 }
 
 

@@ -46,7 +46,7 @@ export interface ScheduleDto {
      */
     'backupsStored'?: number | null;
     /**
-     * The date and time the schedule last ran at. It is `0001-01-01T00:00:00` until the schedule has run  for the first time.
+     * The date and time the schedule last ran at. A run skipped because the paid backup service is not sold  counts too. It is `0001-01-01T00:00:00` until the schedule has run for the first time.
      */
     'lastBackupTime': string;
     /**

@@ -39,6 +39,7 @@ export const AiBuiltinProviderType = {
     Zhipu: 'zhipu',
     Stabilityai: 'stabilityai',
     Gpt4all: 'gpt4all',
+    Perplexity: 'perplexity',
     Onlyoffice: 'onlyoffice',
     External: 'external',
 } as const;

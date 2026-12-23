@@ -53,6 +53,7 @@ Name | Type | Description | Notes
 **AnalyzeResponses** | **boolean** |  | [optional] [default to undefined]
 **CanUseAi** | **boolean** |  | [optional] [default to undefined]
 **HistoryExport** | **boolean** |  | [optional] [default to undefined]
+**CreateKnowledgeBase** | **boolean** |  | [optional] [default to undefined]
 
 ## Example
 
@@ -107,6 +108,7 @@ const instance: FileEntryDtoAllOfSecurity = {
     AnalyzeResponses,
     CanUseAi,
     HistoryExport,
+    CreateKnowledgeBase,
 };
 ```
 

@@ -23,7 +23,7 @@
 import type { AiBuiltinProviderType } from './ai-builtin-provider-type';
 
 /**
- * Provider type identifier. Accepts all 17 built-in types with autocomplete, plus any custom `string` for dynamically registered providers.
+ * Provider type identifier. Accepts all 18 built-in types with autocomplete, plus any custom `string` for dynamically registered providers.
  */
 export interface AiProviderType {
 }

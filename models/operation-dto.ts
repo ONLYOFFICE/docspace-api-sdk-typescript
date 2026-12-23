@@ -64,11 +64,11 @@ export interface OperationDto {
      */
     'currency'?: string | null;
     /**
-     * The whole amount that came in - a top-up, a refund or a bonus credit. It is `0` on a movement that only took  money out, so the pair of `credit` and `debit` is what shows which way the money went; the `credit` and `debit`  filters of the operation select the two directions by exactly this. `sources` gives the part on the bonus.
+     * The whole amount that came in - a top-up or a bonus credit. It is `0` on a movement that only took  money out, so the pair of `credit` and `debit` is what shows which way the money went; the `credit` and `debit`  filters of the operation select the two directions by exactly this. `sources` gives the part on the bonus.
      */
     'credit'?: number;
     /**
-     * The whole amount that went out - from the wallet money and the bonus together, or an expired bonus - and `0` on  a movement that put money in. `sources` gives the part on the bonus.
+     * The whole amount that went out - from the wallet money and the bonus together, an expired bonus, or wallet  money refunded to the customer - and `0` on a movement that put money in. `sources` gives the part on the bonus.
      */
     'debit'?: number;
     /**

@@ -23,15 +23,15 @@
 import type { AiProjectSourceDto } from './ai-project-source-dto';
 
 /**
- * The sources of an AI project: the Instructions and Knowledge rooms linked to it.
+ * The sources of an AI agent: the skill sets and knowledge bases linked to it.
  */
 export interface AiProjectSourcesDto {
     /**
-     * Linked Instructions rooms, sorted by title.
+     * Linked skill sets, sorted by title.
      */
     'instructionsRooms': Array<AiProjectSourceDto> | null;
     /**
-     * Linked Knowledge rooms, sorted by title.
+     * Linked knowledge bases, sorted by title.
      */
     'knowledgeRooms': Array<AiProjectSourceDto> | null;
 }

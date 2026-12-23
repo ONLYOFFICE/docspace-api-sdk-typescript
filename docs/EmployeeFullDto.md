@@ -40,6 +40,7 @@ Name | Type | Description | Notes
 **mobilePhoneActivationStatus** | [**MobilePhoneActivationStatus**](MobilePhoneActivationStatus.md) | The mobile phone activation status. For another account a User or a Guest always gets the default value,  as the phone itself is not returned to them. | [optional] [default to undefined]
 **isSSO** | **boolean** | Specifies if the SSO settings are enabled for the user or not. | [optional] [default to undefined]
 **theme** | [**DarkThemeSettingsType**](DarkThemeSettingsType.md) | The user theme settings. | [optional] [default to undefined]
+**pluginTheme** | **string** | The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Only `GET api/2.0/people/@self` fills it. Null in other answers and when the account uses `theme` alone. | [optional] [default to undefined]
 **quotaLimit** | **number** | The user quota limit. | [optional] [default to undefined]
 **usedSpace** | **number** | The portal used space of the user. | [optional] [default to undefined]
 **shared** | **boolean** | Specifies if the user has access rights. | [optional] [default to undefined]
@@ -92,6 +93,7 @@ const instance: EmployeeFullDto = {
     mobilePhoneActivationStatus,
     isSSO,
     theme,
+    pluginTheme,
     quotaLimit,
     usedSpace,
     shared,

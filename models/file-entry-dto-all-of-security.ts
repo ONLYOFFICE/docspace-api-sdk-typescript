@@ -70,5 +70,6 @@ export interface FileEntryDtoAllOfSecurity {
     'AnalyzeResponses'?: boolean;
     'CanUseAi'?: boolean;
     'HistoryExport'?: boolean;
+    'CreateKnowledgeBase'?: boolean;
 }
 

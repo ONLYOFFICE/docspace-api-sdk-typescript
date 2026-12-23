@@ -39,7 +39,7 @@ export interface WebhookEnvelope {
      */
     event?: WebhookEventInfo;
     /**
-     * The user, group, file, folder, room, agent or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on.
+     * The user, group, file, folder, room, agent, skill set, knowledge base or form submission the event is about. Its schema follows from `event.trigger`: a user.* event carries a user, a file.* event a file, and so on.
      */
     payload?: any | null;
     /**

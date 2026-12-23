@@ -20,11 +20,11 @@
 
 
 /**
- * Rooms to unlink from the AI project.
+ * Rooms to unlink from the AI agent.
  */
 export interface UnlinkAiProjectSourcesRequest {
     /**
-     * IDs of the rooms to unlink. IDs that are not linked to the project are ignored.
+     * IDs of the rooms to unlink. IDs that are not linked to the agent are ignored.
      */
     'roomIds': Set<number> | null;
 }

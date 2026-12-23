@@ -1,12 +1,12 @@
 # LinkAiProjectSourcesRequest
 
-Rooms to link to the AI project.
+Rooms to link to the AI agent.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**roomIds** | **Set&lt;number&gt;** | IDs of the Instructions and Knowledge rooms to link. Each must be an active room the caller can read; rooms already linked are skipped. | [default to undefined]
+**roomIds** | **Set&lt;number&gt;** | IDs of the skill sets and knowledge bases to link. Each must be an active room the caller can read; rooms already linked are skipped. | [default to undefined]
 
 ## Example
 

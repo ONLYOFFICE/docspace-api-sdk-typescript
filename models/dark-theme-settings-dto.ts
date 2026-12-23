@@ -31,6 +31,10 @@ export interface DarkThemeSettingsDto {
      */
     'theme'?: DarkThemeSettingsType;
     /**
+     * The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Null when the account uses `theme` alone.
+     */
+    'pluginTheme'?: string | null;
+    /**
      * The last modified date.
      */
     'lastModified'?: string;

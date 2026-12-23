@@ -39,6 +39,10 @@ export interface AiChatEvent {
      */
     'messageId'?: string;
     /**
+     * Client `id` of a queued message (see `QueuedMessages`) that was stored: the consumer takes it out of its queue and shows it in the thread. Absent for the round\'s own `userMessage`.
+     */
+    'clientMessageId'?: string;
+    /**
      * The zero-based position of the pending tool call within the message.
      */
     'idx'?: number;
@@ -54,6 +58,10 @@ export interface AiChatEvent {
      * The tool is run by the service itself: the client must not run it, only ask for approval (unless `autoAllow`) and approve or deny the call - an approval needs no `result`.
      */
     'serverExecuted'?: boolean;
+    /**
+     * Set for the call a round was opened with through `SendStreamInput.seedCall`: no tool list names it, so the consumer runs the host\'s own function for it, without an approval dialog or tool middleware.
+     */
+    'hostCall'?: boolean;
     /**
      * The generated thread title.
      */

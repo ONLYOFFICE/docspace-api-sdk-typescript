@@ -38,7 +38,7 @@ export const ThemeApiAxiosParamCreator = function (configuration?: Configuration
     
     return {
         /**
-         * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The theme belongs to the account, not  to the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. If the body has no `theme`, the call returns 400. The `theme` field  of `GET api/2.0/people/@self` has the same value.
+         * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The optional `pluginTheme` sets the  plugin theme drawn over it. A body without `pluginTheme`, or with a blank one, clears the stored plugin theme.  The portal does not check the format of `pluginTheme` or its plugin. The theme belongs to the account, not to  the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. The call returns 400 if `theme` is missing or `pluginTheme` is too  long, even a blank one. The `theme` and `pluginTheme` fields of `GET api/2.0/people/@self` have the same values.
          * @summary Change the portal theme
          * @param {DarkThemeSettingsRequestDto} [darkThemeSettingsRequestDto] 
          * @param {*} [options] Override http request option.
@@ -94,7 +94,7 @@ export const ThemeApiAxiosParamCreator = function (configuration?: Configuration
             };
         },
         /**
-         * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System`. The `theme` field of `GET api/2.0/people/@self` has  the same value.
+         * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System` with no `pluginTheme`. The `theme` and `pluginTheme`  fields of `GET api/2.0/people/@self` have the same values.
          * @summary Get the portal theme
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -156,7 +156,7 @@ export const ThemeApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ThemeApiAxiosParamCreator(configuration)
     return {
         /**
-         * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The theme belongs to the account, not  to the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. If the body has no `theme`, the call returns 400. The `theme` field  of `GET api/2.0/people/@self` has the same value.
+         * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The optional `pluginTheme` sets the  plugin theme drawn over it. A body without `pluginTheme`, or with a blank one, clears the stored plugin theme.  The portal does not check the format of `pluginTheme` or its plugin. The theme belongs to the account, not to  the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. The call returns 400 if `theme` is missing or `pluginTheme` is too  long, even a blank one. The `theme` and `pluginTheme` fields of `GET api/2.0/people/@self` have the same values.
          * @summary Change the portal theme
          * @param {DarkThemeSettingsRequestDto} [darkThemeSettingsRequestDto] 
          * @param {*} [options] Override http request option.
@@ -171,7 +171,7 @@ export const ThemeApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System`. The `theme` field of `GET api/2.0/people/@self` has  the same value.
+         * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System` with no `pluginTheme`. The `theme` and `pluginTheme`  fields of `GET api/2.0/people/@self` have the same values.
          * @summary Get the portal theme
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -195,7 +195,7 @@ export const ThemeApiFactory = function (configuration?: Configuration, basePath
     const localVarFp = ThemeApiFp(configuration)
     return {
         /**
-         * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The theme belongs to the account, not  to the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. If the body has no `theme`, the call returns 400. The `theme` field  of `GET api/2.0/people/@self` has the same value.
+         * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The optional `pluginTheme` sets the  plugin theme drawn over it. A body without `pluginTheme`, or with a blank one, clears the stored plugin theme.  The portal does not check the format of `pluginTheme` or its plugin. The theme belongs to the account, not to  the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. The call returns 400 if `theme` is missing or `pluginTheme` is too  long, even a blank one. The `theme` and `pluginTheme` fields of `GET api/2.0/people/@self` have the same values.
          * @summary Change the portal theme
          * @param {ThemeApiChangePortalThemeRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -207,7 +207,7 @@ export const ThemeApiFactory = function (configuration?: Configuration, basePath
             return localVarFp.changePortalTheme(requestParameters.darkThemeSettingsRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
-         * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System`. The `theme` field of `GET api/2.0/people/@self` has  the same value.
+         * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System` with no `pluginTheme`. The `theme` and `pluginTheme`  fields of `GET api/2.0/people/@self` have the same values.
          * @summary Get the portal theme
          * @param {*} [options] Override http request option.
          * REST API Reference for getPortalTheme operation
@@ -242,7 +242,7 @@ export interface ThemeApiChangePortalThemeRequest {
  */
 export class ThemeApi extends BaseAPI {
     /**
-     * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The theme belongs to the account, not  to the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. If the body has no `theme`, the call returns 400. The `theme` field  of `GET api/2.0/people/@self` has the same value.
+     * Changes the interface theme of the caller to `Base`, `Dark`, or `System`. The optional `pluginTheme` sets the  plugin theme drawn over it. A body without `pluginTheme`, or with a blank one, clears the stored plugin theme.  The portal does not check the format of `pluginTheme` or its plugin. The theme belongs to the account, not to  the portal. Any signed-in user can call it, including a guest. The call changes data. You can repeat it with  the same body. It returns the saved theme. The call returns 400 if `theme` is missing or `pluginTheme` is too  long, even a blank one. The `theme` and `pluginTheme` fields of `GET api/2.0/people/@self` have the same values.
      * @summary Change the portal theme
      * @param {PeopleThemeApiChangePortalThemeRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -254,7 +254,7 @@ export class ThemeApi extends BaseAPI {
     }
 
     /**
-     * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System`. The `theme` field of `GET api/2.0/people/@self` has  the same value.
+     * Returns the interface theme of the caller, which is `Base`, `Dark`, or `System`. The theme belongs to the  account, not to the portal. Any signed-in user can call it, including a guest. The call is read-only. If the  caller has never chosen a theme, the call returns `System` with no `pluginTheme`. The `theme` and `pluginTheme`  fields of `GET api/2.0/people/@self` have the same values.
      * @summary Get the portal theme
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

@@ -197,6 +197,12 @@ export type EmployeeFullDto = EmployeeDto &  {
      */
     'theme'?: DarkThemeSettingsType;
     /**
+     * The plugin theme drawn over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon. Only `GET api/2.0/people/@self` fills it. Null in other answers and when the account uses `theme` alone.
+     * @type {string}
+     * @memberof EmployeeFullDto
+     */
+    'pluginTheme'?: string | null;
+    /**
      * The user quota limit.
      * @type {number}
      * @memberof EmployeeFullDto

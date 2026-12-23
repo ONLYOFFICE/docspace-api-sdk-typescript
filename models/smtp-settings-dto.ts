@@ -56,7 +56,7 @@ export interface SmtpSettingsDto {
      */
     'enableAuth'?: boolean;
     /**
-     * Always `false` here: the flag is accepted when settings are saved but is not stored, so it never comes  back set and says nothing about how the portal authenticates.
+     * Whether the portal signs in to the mail server with NTLM only, using the user name and password above. While  it is `false` the portal signs in with the same user name and password without asking for NTLM.
      */
     'useNtlm'?: boolean;
     /**

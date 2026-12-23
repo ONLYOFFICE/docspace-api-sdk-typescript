@@ -61,5 +61,13 @@ export interface AiToolCallData {
      * Session-level profile override for this request only.
      */
     'profileId'?: string;
+    /**
+     * The messages the user queued while the reply ran, as they stood when this request left, oldest first. Each is a user message with a client `id` of 1 to 64 letters, digits, `-` or `_`, and text or an attachment within the limit. The round stores them once every tool call of the answer has its result.
+     */
+    'queuedMessages'?: Array<AiThreadMessageLike>;
+    /**
+     * Names the round for `POST api/2.0/ai/ai/queue-messages`, which hands it the messages the user queues while it runs. One that a running round of the caller still holds is refused with 409.
+     */
+    'queueId'?: string;
 }
 

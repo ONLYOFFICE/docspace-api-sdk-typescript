@@ -1,12 +1,12 @@
 # UnlinkAiProjectSourcesRequest
 
-Rooms to unlink from the AI project.
+Rooms to unlink from the AI agent.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**roomIds** | **Set&lt;number&gt;** | IDs of the rooms to unlink. IDs that are not linked to the project are ignored. | [default to undefined]
+**roomIds** | **Set&lt;number&gt;** | IDs of the rooms to unlink. IDs that are not linked to the agent are ignored. | [default to undefined]
 
 ## Example
 

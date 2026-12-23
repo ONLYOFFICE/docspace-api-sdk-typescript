@@ -407,7 +407,7 @@ export const PeopleSearchApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. To search in all states, use  `GET api/2.0/people/filter`.
+         * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. If it is not a group ID, the call returns 400. To  search in all states, use `GET api/2.0/people/filter`.
          * @summary Search users
          * @param {string} query The term to look for, taken from the route. Only accounts with the `Active` status are searched.
          * @param {string} [filterBy] The only recognised value is `group`, which turns `filterValue` into a group ID and keeps only the members of  that group. Any other value, and omitting the field, applies no group filter.
@@ -1188,7 +1188,7 @@ export const PeopleSearchApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
-         * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. The list has no  paging, no total, and no fixed order. For a page with a total, use `GET api/2.0/people/filter`.
+         * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. If it is not a  group ID, the call returns 400. The list has no paging, no total, and no fixed order. For a page with a total,  use `GET api/2.0/people/filter`.
          * @summary Search users by status filter
          * @param {EmployeeStatus} status The account state to search in, taken from the route: `Active` for working accounts, `Terminated` for  disabled ones, `Pending` for open invitations, or `All` for every state.
          * @param {string} [query] The term to look for, matched as a case-insensitive substring of the first name, the last name, the user  name, the email and the contacts. It is required in practice, because the search cannot run without it.
@@ -1350,7 +1350,7 @@ export const PeopleSearchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. To search in all states, use  `GET api/2.0/people/filter`.
+         * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. If it is not a group ID, the call returns 400. To  search in all states, use `GET api/2.0/people/filter`.
          * @summary Search users
          * @param {string} query The term to look for, taken from the route. Only accounts with the `Active` status are searched.
          * @param {string} [filterBy] The only recognised value is `group`, which turns `filterValue` into a group ID and keeps only the members of  that group. Any other value, and omitting the field, applies no group filter.
@@ -1531,7 +1531,7 @@ export const PeopleSearchApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. The list has no  paging, no total, and no fixed order. For a page with a total, use `GET api/2.0/people/filter`.
+         * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. If it is not a  group ID, the call returns 400. The list has no paging, no total, and no fixed order. For a page with a total,  use `GET api/2.0/people/filter`.
          * @summary Search users by status filter
          * @param {EmployeeStatus} status The account state to search in, taken from the route: `Active` for working accounts, `Terminated` for  disabled ones, `Pending` for open invitations, or `All` for every state.
          * @param {string} [query] The term to look for, matched as a case-insensitive substring of the first name, the last name, the user  name, the email and the contacts. It is required in practice, because the search cannot run without it.
@@ -1595,7 +1595,7 @@ export const PeopleSearchApiFactory = function (configuration?: Configuration, b
             return localVarFp.getAccountsEntriesWithRoomsShared(requestParameters.id, requestParameters.employeeStatus, requestParameters.activationStatus, requestParameters.excludeShared, requestParameters.includeShared, requestParameters.invitedByMe, requestParameters.inviterId, requestParameters.area, requestParameters.employeeTypes, requestParameters.count, requestParameters.startIndex, requestParameters.filterSeparator, requestParameters.filterValue, options).then((request) => request(axios, basePath));
         },
         /**
-         * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. To search in all states, use  `GET api/2.0/people/filter`.
+         * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. If it is not a group ID, the call returns 400. To  search in all states, use `GET api/2.0/people/filter`.
          * @summary Search users
          * @param {PeopleSearchApiGetSearchRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -1679,7 +1679,7 @@ export const PeopleSearchApiFactory = function (configuration?: Configuration, b
             return localVarFp.searchUsersByQuery(requestParameters.query, options).then((request) => request(axios, basePath));
         },
         /**
-         * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. The list has no  paging, no total, and no fixed order. For a page with a total, use `GET api/2.0/people/filter`.
+         * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. If it is not a  group ID, the call returns 400. The list has no paging, no total, and no fixed order. For a page with a total,  use `GET api/2.0/people/filter`.
          * @summary Search users by status filter
          * @param {PeopleSearchApiSearchUsersByStatusRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2696,7 +2696,7 @@ export class PeopleSearchApi extends BaseAPI {
     }
 
     /**
-     * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. To search in all states, use  `GET api/2.0/people/filter`.
+     * Searches the active accounts of the portal by the term in the path. Requires a DocSpace admin. Other callers get  403, including a room admin. The call skips pending and disabled accounts. The call is read-only. It returns all  matches with full profiles, without paging or a total. With `filterBy` set to `group`, `filterValue` is a group  ID. The call then keeps only the members of that group. If it is not a group ID, the call returns 400. To  search in all states, use `GET api/2.0/people/filter`.
      * @summary Search users
      * @param {PeopleSearchApiGetSearchRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -2780,7 +2780,7 @@ export class PeopleSearchApi extends BaseAPI {
     }
 
     /**
-     * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. The list has no  paging, no total, and no fixed order. For a page with a total, use `GET api/2.0/people/filter`.
+     * Searches the accounts with the status from the route. The term in `query` must be in the name, user name, email,  or contacts. Requires a DocSpace admin. Other callers get 403, including a room admin. The call is read-only. It  matches the term as a substring and ignores case. If `query` is missing, the call returns 400. With `filterBy`  set to `group`, `filterValue` is a group ID. The call then keeps only the members of that group. If it is not a  group ID, the call returns 400. The list has no paging, no total, and no fixed order. For a page with a total,  use `GET api/2.0/people/filter`.
      * @summary Search users by status filter
      * @param {PeopleSearchApiSearchUsersByStatusRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.

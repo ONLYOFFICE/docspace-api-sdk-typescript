@@ -58,5 +58,25 @@ export interface AiMCPItem {
      * Hold the model\'s arguments to `inputSchema` (`strict` of OpenAI and Anthropic tools). Set by the chat action for a closed schema on a profile whose provider takes it.
      */
     'strict'?: boolean;
+    /**
+     * Sample arguments of a correct call, each one valid against `inputSchema`. Sent as `input_examples` to a provider that takes them (Anthropic refuses the request when an example does not fit the schema); ignored elsewhere.
+     */
+    'inputExamples'?: Array<object>;
+    /**
+     * Hold the tool back from the model until the provider\'s own tool search finds it. A source may set it either way to overrule the engine\'s own choice (every tool of an MCP server); the engine clears it on a profile whose provider cannot load a tool on demand.
+     */
+    'deferLoading'?: boolean;
+    /**
+     * Who may call the tool: the model itself (`direct`), code it wrote and the provider runs (`programmatic`), or both. Set by the engine when the host switched programmatic tool calling on, for the tools that run without an approval dialog; cleared on a profile whose provider runs no programs. Absent means direct calls only.
+     */
+    'allowedCallers'?: Array<AiMCPItemAllowedCallersEnum>;
 }
+
+export const AiMCPItemAllowedCallersEnum = {
+    Direct: 'direct',
+    Programmatic: 'programmatic',
+} as const;
+
+export type AiMCPItemAllowedCallersEnum = typeof AiMCPItemAllowedCallersEnum[keyof typeof AiMCPItemAllowedCallersEnum];
+
 

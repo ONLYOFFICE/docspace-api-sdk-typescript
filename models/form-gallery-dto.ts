@@ -24,15 +24,15 @@
  */
 export interface FormGalleryDto {
     /**
-     * The path under `domain` that the gallery\'s own listing API is reached at. It is joined to `domain` by the  client; the portal only relays the values from its configuration.
+     * Not used: the portal creates a file from a gallery template by the file address the catalog gives, not  through a listing API under `domain`. It is empty unless the configuration still sets it, and is relayed as is.
      */
     'path': string | null;
     /**
-     * The address of the gallery service, which is a service of the vendor rather than part of the portal. Every  field of this object is empty on an installation that configures no gallery, and a client should then not  offer the gallery at all.
+     * The address of the gallery\'s catalog page, a service of the vendor rather than part of the portal. Every  field of this object is empty on an installation that configures no gallery, and a client should then not  offer the gallery at all.
      */
     'domain': string | null;
     /**
-     * The file extension to ask the gallery for, which decides which rendition of a template is downloaded when  several are published.
+     * The file extension the configuration names for the gallery, relayed as is; the portal does not use it.
      */
     'ext': string | null;
     /**

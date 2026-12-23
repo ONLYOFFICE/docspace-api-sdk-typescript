@@ -30,6 +30,10 @@ export interface DarkThemeSettingsRequestDto {
      * The portal theme settings type.
      */
     'theme': DarkThemeSettingsType;
+    /**
+     * The plugin theme to draw over `theme`, as the web client writes it: the plugin name and the key of one of its  themes joined by a colon.
+     */
+    'pluginTheme'?: string | null;
 }
 
 

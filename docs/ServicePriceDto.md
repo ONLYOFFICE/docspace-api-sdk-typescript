@@ -16,8 +16,6 @@ Name | Type | Description | Notes
 **timeBound** | [**TimeBoundDto**](TimeBoundDto.md) | The period the price is effective in. | [optional] [default to undefined]
 **status** | [**PriceStatus**](PriceStatus.md) | The price status. | [optional] [default to undefined]
 **created** | **string** | The date and time when the price was created. | [optional] [default to undefined]
-**discountCategoryId** | **number** | The discount category ID. | [optional] [default to undefined]
-**discountCategory** | [**DiscountCategoryDto**](DiscountCategoryDto.md) | The discount category. | [optional] [default to undefined]
 
 ## Example
 
@@ -35,8 +33,6 @@ const instance: ServicePriceDto = {
     timeBound,
     status,
     created,
-    discountCategoryId,
-    discountCategory,
 };
 ```
 

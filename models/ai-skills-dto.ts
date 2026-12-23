@@ -23,7 +23,7 @@
 import type { AiSkillsRoomDto } from './ai-skills-room-dto';
 
 /**
- * Instructions rooms with their skills.
+ * Skill sets with their skills.
  */
 export interface AiSkillsDto {
     /**

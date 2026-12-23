@@ -38,6 +38,8 @@ export * from './api/ai/threads-api';
 export * from './api/ai/tools-api';
 export * from './api/ai/vectorization-api';
 export * from './api/ai/web-search-api';
+export * from './api/apisystem/portal-api';
+export * from './api/apisystem/apisystem-settings-api';
 export * from './api/api-keys/api-keys-api';
 export * from './api/apps/apps-api';
 export * from './api/authentication/authentication-api';
